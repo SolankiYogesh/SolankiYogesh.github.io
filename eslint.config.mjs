@@ -9,7 +9,7 @@ import jsxA11y from 'eslint-plugin-jsx-a11y'
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 import pluginReact from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
-import reactNative from 'eslint-plugin-react-native'
+
 
 // enable below plugin when only required like you want to vite exports (react-refresh) // written by yogesh
 // import reactRefresh from 'eslint-plugin-react-refresh'
@@ -25,12 +25,8 @@ export default [
   {
     ignores: [
       'commitlint.config.mjs',
-      'eslint.config.mjs',
-      'packages/mobile/babel.config.js',
-      'packages/mobile/metro.config.js',
-      'commands',
+      'eslint.config.mjs',,
       '**/dist/',
-      'packages/mobile/react-native.config.js'
     ]
   },
   ...tseslint.config(
@@ -49,7 +45,7 @@ export default [
     },
     {
       plugins: {
-        'react-native': fixupPluginRules(reactNative),
+    
         'react-hooks': fixupPluginRules(reactHooks),
         'simple-import-sort': sortImports,
         airbnb: fixupPluginRules(airbnb),
@@ -168,7 +164,6 @@ export default [
         'react/prop-types': 'error',
         'react/no-array-index-key': 'error',
         'import/no-named-as-default': 'off',
-        'react-native/split-platform-components': 'off',
         'jsx-a11y/no-autofocus': 'off',
         eqeqeq: 'error',
         'no-console': 'error',
@@ -214,15 +209,9 @@ export default [
         'jsx-a11y/label-has-associated-control': 'off',
         'react/require-default-props': 'off',
         'react/jsx-no-constructed-context-values': 'error',
-        'react-native/no-unused-styles': 'error',
         'no-restricted-syntax': 'off',
         curly: 'error',
         'prefer-regex-literals': 'off',
-        'react-native/no-inline-styles': 2,
-        'react-native/no-color-literals': 2,
-        'react-native/no-single-element-style-arrays': 2,
-        'react-native/sort-styles': 'error',
-
         'import/no-unresolved': 'error'
       },
 
@@ -236,9 +225,6 @@ export default [
 
             project: [
               './tsconfig.json',
-              './packages/mobile/tsconfig.json',
-              './packages/web/tsconfig.json',
-              './packages/shared/tsconfig.json'
             ]
           },
           'babel-module': {allowExistingDirectories: true}

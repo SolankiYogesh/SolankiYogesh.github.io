@@ -12,8 +12,15 @@
     "linter": "eslint --fix 'src/**/*.{js,jsx,ts,tsx}'"
   },
   "dependencies": {
+    "@icons-pack/react-simple-icons": "^13.0.0",
+    "@tailwindcss/vite": "^4.1.8",
+    "framer-motion": "^12.4.7",
+    "lucide-react": "^0.513.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-icon-cloud": "^4.1.7",
+    "simple-icons": "^15.0.0",
+    "tailwindcss": "^4.1.8"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.0",
