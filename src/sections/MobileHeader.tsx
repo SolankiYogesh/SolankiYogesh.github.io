@@ -28,7 +28,6 @@ const MobileNavBar = ({menuOpen, activeSection, setMenuOpen}: MobileNavBarProps)
           transition={{duration: 0.4, ease: 'easeOut'}}
           className="fixed inset-0 z-40 lg:hidden"
         >
-          {/* Backdrop with blur effect */}
           <motion.div
             className="absolute inset-0 bg-gray-900/95 backdrop-blur-lg"
             initial={{opacity: 0}}
@@ -37,13 +36,10 @@ const MobileNavBar = ({menuOpen, activeSection, setMenuOpen}: MobileNavBarProps)
             transition={{duration: 0.3}}
           />
 
-          {/* Menu content */}
           <div className="relative h-full flex flex-col items-center justify-center">
-            {/* Dynamic glow effect */}
             <div className="absolute top-1/4 left-1/4 w-40 h-40 bg-emerald-500/20 rounded-full blur-3xl" />
             <div className="absolute bottom-1/3 right-1/3 w-40 h-40 bg-blue-500/20 rounded-full blur-3xl" />
 
-            {/* Nav links */}
             <div className="flex flex-col items-center space-y-8 relative z-10">
               {Links.map((link, i) => (
                 <motion.div key={link.href} custom={i}>

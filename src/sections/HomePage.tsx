@@ -128,16 +128,14 @@ const HomePage = ({onConnectClick}: HomeProps) => {
             <motion.div variants={itemVariants} className="h-12 mb-8 overflow-hidden">
               <div className="relative h-full flex items-center justify-center lg:justify-start">
                 {isMinimal ? (
-                  // For mobile
                   <span className="text-xl sm:text-2xl text-gray-300 flex justify-center flex-wrap">
                     <span className="mr-2">I&apos;m passionate about</span>
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-500">
+                    <span className="text-transparent bg-clip-text  bg-gradient-to-r from-emerald-400 to-blue-500">
                       {Data.typingTexts[0]}
                     </span>
                   </span>
                 ) : (
-                  // For desktop
-                  <span className="text-xl sm:text-2xl text-gray-300 flex flex-wrap">
+                  <span className="text-xl text-[19px] text-gray-300 flex flex-wrap">
                     <span className="mr-2">I&apos;m passionate about</span>
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-500">
                       {text}
@@ -160,7 +158,7 @@ const HomePage = ({onConnectClick}: HomeProps) => {
               className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-6"
             >
               <Button
-                href="/resume.pdf"
+                href="https://github.com/SolankiYogesh/SolankiYogesh/raw/main/resume.pdf"
                 label="Download Resume"
                 icon={
                   <svg

@@ -38,7 +38,7 @@ const AboutMe = () => {
       }
 
   return (
-    <section id="Me" className="py-24 relative" aria-labelledby="Me-title">
+    <section id="about" className="py-24 relative" aria-labelledby="Me-title">
       {/* Decorative elements */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent" />
       <div className="absolute -left-20 top-40 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl" />

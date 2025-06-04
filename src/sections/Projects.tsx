@@ -7,6 +7,7 @@ import isMinimal from '../helpers/isMinimal'
 import {Button} from '../components'
 
 const projects = ProjectData
+
 const Projects: React.FC = () => {
   const [hoveredProject, setHoveredProject] = useState<number | null>(null)
   const [activeSlides, setActiveSlides] = useState<Record<number, number>>({})
@@ -197,16 +198,9 @@ const Projects: React.FC = () => {
               >
                 {/* Project media with overlay */}
                 <div className="relative overflow-hidden aspect-video">
-                  {hoveredProject === project.id && project.gifUrl ? (
-                    <img
-                      src={project.gifUrl}
-                      alt={`${project.title} animation`}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover"
-                    />
-                  ) : project.carouselImages &&
-                    project.carouselImages.length > 0 &&
-                    hoveredProject === project.id ? (
+                  {project.carouselImages &&
+                  project.carouselImages.length > 0 &&
+                  hoveredProject === project.id ? (
                     <>
                       <AnimatePresence initial={false}>
                         <motion.div
@@ -229,7 +223,7 @@ const Projects: React.FC = () => {
                         </motion.div>
                       </AnimatePresence>
 
-                      {project.carouselImages.length > 1 && (
+                      {project.carouselImages?.length > 1 && (
                         <>
                           <button
                             onClick={(e) => {
@@ -287,7 +281,7 @@ const Projects: React.FC = () => {
                       src={project.thumbnail}
                       alt={project.title}
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="object-cover transition-transform duration-700 bg-white group-hover:scale-110"
                     />
                   )}
                 </div>

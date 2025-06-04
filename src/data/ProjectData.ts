@@ -8,13 +8,11 @@ export default [
     githubLink: 'https://github.com/SolankiYogesh/Shortly',
     liveLink: 'https://shortly-go.vercel.app/',
     type: 'Backend',
-    thumbnail:
-      'https://raw.githubusercontent.com/SolankiYogesh/Shortly/refs/heads/main/frontend/docs/images/thumbnail.png',
+    thumbnail: new URL('../assets/Images/gnvt0.png', import.meta.url).href,
     carouselImages: [
-      'https://raw.githubusercontent.com/SolankiYogesh/Shortly/refs/heads/main/frontend/docs/images/register.png',
-      'https://raw.githubusercontent.com/SolankiYogesh/Shortly/refs/heads/main/frontend/docs/images/dashboard.png',
-      'https://raw.githubusercontent.com/SolankiYogesh/Shortly/refs/heads/main/frontend/docs/images/create.png',
-      'https://raw.githubusercontent.com/SolankiYogesh/Shortly/refs/heads/main/frontend/docs/images/delete.png'
+      new URL('../assets/Images/gnvt1.png', import.meta.url).href,
+      new URL('../assets/Images/gnvt2.png', import.meta.url).href,
+      new URL('../assets/Images/gnvt3.png', import.meta.url).href
     ],
     carouselConfig: {
       interval: 2000,

@@ -9,34 +9,22 @@ interface IconData {
 
 const techIcons = [
   'react',
-  'nextdotjs',
+  'android',
   'typescript',
   'javascript',
   'tailwindcss',
   'flutter',
   'swift',
-  'go',
-  'neovim',
+  'ios',
   'nodedotjs',
   'express',
   'postgresql',
   'firebase',
-  'redis',
-  'kubernetes',
-  'helm',
-  'jenkins',
-  'githubactions',
-  'amazonwebservices',
-  'prometheus',
-  'grafana',
-  'kibana',
-  'logstash',
-  'elasticsearch',
-  'apachekafka',
   'python',
-  'rust',
-  'docker',
-  'git'
+  'git',
+  'github',
+  'go',
+  'graphql'
 ]
 
 const cloudProps = {
@@ -78,7 +66,7 @@ const renderCustomIcon = (icon: SimpleIcon, theme: string) => {
     bgHex,
     fallbackHex,
     minContrastRatio,
-    size: 28,
+    size: 30,
     aProps: {
       href: undefined,
       target: undefined,
@@ -90,6 +78,7 @@ const renderCustomIcon = (icon: SimpleIcon, theme: string) => {
 
 const ThreeDModel: React.FC = () => {
   const [data, setData] = useState<IconData | null>(null)
+
   const [loading, setLoading] = useState(true)
   const theme = 'dark'
 
@@ -125,28 +114,13 @@ const ThreeDModel: React.FC = () => {
     )
   }
 
-  const customImages: string[] = []
-
   return (
     <div className="w-full h-full flex items-center justify-center">
-      {renderedIcons && (
-        <Cloud {...cloudProps}>
-          <>
-            {renderedIcons}
-            {customImages.length > 0 &&
-              customImages.map((image, index) => (
-                <a
-                  key={index}
-                  href="#"
-                  onClick={(e) => e.preventDefault()}
-                  aria-label="Custom icon"
-                >
-                  <img src={image} alt="Custom icon" width={36} height={36} />
-                </a>
-              ))}
-          </>
-        </Cloud>
-      )}
+      {renderedIcons && <Cloud {...cloudProps}>{renderedIcons}</Cloud>}
+      <img
+        className="size-40 absolute z-[-1] rounded-2xl"
+        src="https://avatars.githubusercontent.com/u/70507671"
+      />
     </div>
   )
 }
