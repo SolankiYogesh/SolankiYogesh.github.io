@@ -1,22 +1,35 @@
 export default [
   {
     id: 1,
-    title: 'Shortly',
-    description:
-      'A comprehensive, modern URL shortener featuring user accounts, link management, and an analytics dashboard.',
-    tags: ['Go', 'PostgreSQL'],
-    githubLink: 'https://github.com/SolankiYogesh/Shortly',
-    liveLink: 'https://shortly-go.vercel.app/',
-    type: 'Backend',
-    thumbnail: new URL('../assets/Images/gnvt0.png', import.meta.url).href,
-    carouselImages: [
-      new URL('../assets/Images/gnvt1.png', import.meta.url).href,
-      new URL('../assets/Images/gnvt2.png', import.meta.url).href,
-      new URL('../assets/Images/gnvt3.png', import.meta.url).href
-    ],
-    carouselConfig: {
-      interval: 2000,
-      infinite: true
-    }
+    title: 'Gam Ni Vato',
+    description: `Gam Ni Vato is a comprehensive application designed specifically for farmers, bringing together essential tools and resources to simplify and enhance their daily lives. Whether you're looking to sell your farming products, find the latest market prices, or connect with nearby dealers, Gam Ni Vato has you covered.`,
+    tags: ['React Native', 'TypeScript'],
+    liveLink: 'https://play.google.com/store/apps/details?id=com.gamnivato&hl=en',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/logo.png', import.meta.url).href,
+    bgColor: '#ffffff'
+  },
+  {
+    id: 2,
+    title: 'Reeva',
+    description: `Reeva helps agents draft contracts quickly using AI. It includes an AI chat assistant that guides them step by step while
+creating contracts. The app also has signature flow automation, making it easy for all parties to sign documents without
+delays.`,
+    tags: ['React Native', 'Vite JS', 'React JS', 'TypeScript', 'Kotlin'],
+    liveLink: 'https://reeva.expert/',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/reeva.png', import.meta.url).href,
+    bgColor: '#101827'
+  },
+  {
+    id: 3,
+    title: 'Klipzy',
+    description: `An interactive short video app where users engage with videos using multiple emojis, influencing the creator's score.
+Scores are displayed on a dynamic leaderboard for real-time competition!`,
+    tags: ['React Native', 'Vite JS', 'React JS', 'TypeScript', 'Graph QL', 'Kotlin'],
+    liveLink: 'https://play.google.com/store/apps/details?id=com.klipzy&hl=en',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/klipzy.png', import.meta.url).href,
+    bgColor: '#0a0908'
   }
 ]

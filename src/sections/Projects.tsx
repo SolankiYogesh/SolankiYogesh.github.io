@@ -1,18 +1,15 @@
-import React, {useState, useEffect, useRef} from 'react'
+import React, {useState} from 'react'
 
-import {motion, AnimatePresence} from 'framer-motion'
-import {ExternalLink, Github, ChevronLeft, ChevronRight} from 'lucide-react'
+import {motion} from 'framer-motion'
+import {ExternalLink} from 'lucide-react'
 import ProjectData from '../data/ProjectData'
-import isMinimal from '../helpers/isMinimal'
 import {Button} from '../components'
+import Github from '../assets/svgs/Github'
 
 const projects = ProjectData
 
 const Projects: React.FC = () => {
   const [hoveredProject, setHoveredProject] = useState<number | null>(null)
-  const [activeSlides, setActiveSlides] = useState<Record<number, number>>({})
-  const carouselTimer = useRef<NodeJS.Timeout>(undefined)
-  const [slideDirection, setSlideDirection] = useState<Record<number, 'left' | 'right'>>({})
 
   const containerVariants = {
     hidden: {opacity: 0},
@@ -34,113 +31,18 @@ const Projects: React.FC = () => {
     }
   }
 
-  // Updated slide variants that depend on direction
-  const getSlideVariants = (projectId: number) => {
-    const direction = slideDirection[projectId] || 'right'
-
-    return {
-      enter: {x: direction === 'right' ? '100%' : '-100%'},
-      center: {x: 0},
-      exit: {x: direction === 'right' ? '-100%' : '100%'}
-    }
-  }
-
-  useEffect(() => {
-    const initialActiveSlides: Record<number, number> = {}
-    const initialDirections: Record<number, 'left' | 'right'> = {}
-
-    projects.forEach((project) => {
-      if (project.carouselImages && project.carouselImages.length > 0) {
-        initialActiveSlides[project.id] = 0
-        initialDirections[project.id] = 'right' // Default direction
-      }
-    })
-
-    setActiveSlides(initialActiveSlides)
-    setSlideDirection(initialDirections)
-
-    return () => {
-      clearTimeout(carouselTimer.current)
-    }
-  }, [])
-
-  useEffect(() => {
-    if (isMinimal) return
-    clearTimeout(carouselTimer.current)
-
-    if (hoveredProject !== null) {
-      const project = projects.find((p) => p.id === hoveredProject)
-
-      if (project?.carouselImages && project.carouselImages.length > 1) {
-        const startCarousel = () => {
-          const interval = project.carouselConfig?.interval || 3000
-
-          carouselTimer.current = setTimeout(() => {
-            setSlideDirection((prev) => ({...prev, [project.id]: 'right'}))
-            setActiveSlides((prev) => {
-              const nextSlide = (prev[project.id] + 1) % project.carouselImages!.length
-              return {...prev, [project.id]: nextSlide}
-            })
-
-            if (project.carouselConfig?.infinite !== false) {
-              startCarousel()
-            }
-          }, interval)
-        }
-
-        startCarousel()
-      }
-    }
-
-    return () => {
-      clearTimeout(carouselTimer.current)
-    }
-  }, [hoveredProject, activeSlides])
-
-  const navigateCarousel = (projectId: number, direction: number) => {
-    const project = projects.find((p) => p.id === projectId)
-    if (!project?.carouselImages) return
-
-    if (carouselTimer.current) {
-      clearTimeout(carouselTimer.current)
-    }
-
-    if (!isMinimal) {
-      setSlideDirection((prev) => ({
-        ...prev,
-        [projectId]: direction > 0 ? 'right' : 'left'
-      }))
-    }
-
-    const imagesCount = project.carouselImages.length
-    const currentSlide = activeSlides[projectId] || 0
-    const nextSlide = (((currentSlide + direction) % imagesCount) + imagesCount) % imagesCount
-
-    setActiveSlides((prev) => ({...prev, [projectId]: nextSlide}))
-
-    if (!isMinimal && hoveredProject === projectId && project.carouselConfig?.infinite !== false) {
-      const interval = Math.max(3000, project.carouselConfig?.interval || 3000)
-      carouselTimer.current = setTimeout(() => {
-        setActiveSlides((prev) => {
-          const nextAutoSlide = (prev[projectId] + 1) % project.carouselImages!.length
-          return {...prev, [projectId]: nextAutoSlide}
-        })
-      }, interval)
-    }
-  }
-
   const getTagColor = (tag: string) => {
     const tagColors: Record<string, string> = {
-      React: 'bg-blue-500/20 text-blue-300 border-blue-500/20',
-      'Next.js': 'bg-gray-500/20 text-gray-300 border-gray-500/20',
+      'React Native': 'bg-indigo-500/20 text-indigo-300 border-indigo-500/20',
+      'React JS': 'bg-sky-500/20 text-sky-300 border-sky-500/20',
+      'Vite JS': 'bg-purple-500/20 text-purple-300 border-purple-500/20',
       TypeScript: 'bg-blue-600/20 text-blue-300 border-blue-600/20',
+      Kotlin: 'bg-orange-500/20 text-orange-300 border-orange-500/20',
+      'Graph QL': 'bg-pink-500/20 text-pink-300 border-pink-500/20',
+      React: 'bg-blue-500/20 text-blue-300 border-blue-500/20', // fallback
       Tailwind: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/20',
       Flutter: 'bg-blue-400/20 text-blue-300 border-blue-400/20',
-      Go: 'bg-cyan-600/20 text-cyan-300 border-cyan-600/20',
-      PostgreSQL: 'bg-blue-700/20 text-blue-300 border-blue-700/20',
-      Dart: 'bg-sky-500/20 text-sky-300 border-sky-500/20',
-      'Charm.sh': 'bg-pink-500/20 text-pink-300 border-pink-500/20',
-      default: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
+      default: 'bg-gray-600/20 text-gray-300 border-gray-600/20'
     }
 
     return tagColors[tag] || tagColors.default
@@ -196,94 +98,16 @@ const Projects: React.FC = () => {
                     : 'border-gray-700/50 shadow-lg shadow-black/20'
                 }`}
               >
-                {/* Project media with overlay */}
                 <div className="relative overflow-hidden aspect-video">
-                  {project.carouselImages &&
-                  project.carouselImages.length > 0 &&
-                  hoveredProject === project.id ? (
-                    <>
-                      <AnimatePresence initial={false}>
-                        <motion.div
-                          key={activeSlides[project.id] || 0}
-                          variants={getSlideVariants(project.id)}
-                          initial="enter"
-                          animate="center"
-                          exit="exit"
-                          transition={{
-                            x: {duration: 0.4, ease: 'easeInOut'}
-                          }}
-                          className="absolute inset-0"
-                        >
-                          <img
-                            src={project.carouselImages[activeSlides[project.id] || 0]}
-                            alt={`${project.title} slide ${activeSlides[project.id] || 0}`}
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                            className="object-cover"
-                          />
-                        </motion.div>
-                      </AnimatePresence>
-
-                      {project.carouselImages?.length > 1 && (
-                        <>
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              navigateCarousel(project.id, -1)
-                            }}
-                            className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-gray-900/50 p-1 rounded-full backdrop-blur-sm text-white hover:bg-gray-900/70 transition-colors z-10"
-                            aria-label="Previous slide"
-                          >
-                            <ChevronLeft size={16} />
-                          </button>
-
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              navigateCarousel(project.id, 1)
-                            }}
-                            className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-gray-900/50 p-1 rounded-full backdrop-blur-sm text-white hover:bg-gray-900/70 transition-colors z-10"
-                            aria-label="Next slide"
-                          >
-                            <ChevronRight size={16} />
-                          </button>
-
-                          <div className="absolute bottom-2 left-0 right-0 flex justify-center gap-1 z-10">
-                            {project.carouselImages.map((_, index) => (
-                              <button
-                                key={index}
-                                onClick={(e) => {
-                                  e.stopPropagation()
-                                  // Set direction based on which indicator was clicked
-                                  const currentIndex = activeSlides[project.id] || 0
-                                  setSlideDirection((prev) => ({
-                                    ...prev,
-                                    [project.id]: index > currentIndex ? 'right' : 'left'
-                                  }))
-                                  setActiveSlides((prev) => ({
-                                    ...prev,
-                                    [project.id]: index
-                                  }))
-                                }}
-                                className={`w-1.5 h-1.5 rounded-full transition-all ${
-                                  (activeSlides[project.id] || 0) === index
-                                    ? 'bg-emerald-400 w-3'
-                                    : 'bg-gray-400/50'
-                                }`}
-                                aria-label={`Go to slide ${index + 1}`}
-                              />
-                            ))}
-                          </div>
-                        </>
-                      )}
-                    </>
-                  ) : (
-                    <img
-                      src={project.thumbnail}
-                      alt={project.title}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 bg-white group-hover:scale-110"
-                    />
-                  )}
+                  <img
+                    src={project.thumbnail}
+                    alt={project.title}
+                    style={{
+                      backgroundColor: project.bgColor
+                    }}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-contain transition-transform duration-700 size-full"
+                  />
                 </div>
 
                 <div className="p-6 pt-4 flex flex-col flex-grow">
@@ -324,17 +148,6 @@ const Projects: React.FC = () => {
                           <span>Live Demo</span>
                         </a>
                       )}
-
-                      <a
-                        href={project.githubLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center text-gray-300 hover:text-emerald-400 transition-colors duration-300"
-                        aria-label={`View code for ${project.title} on GitHub`}
-                      >
-                        <Github size={18} className="mr-1.5" />
-                        <span>Code</span>
-                      </a>
                     </div>
                   </div>
                 </div>
@@ -347,7 +160,7 @@ const Projects: React.FC = () => {
           <Button
             href="https://github.com/SolankiYogesh"
             label="View More Projects"
-            icon={<Github size={18} />}
+            icon={<Github width={18} height={18} />}
             variant="secondary"
             target="_blank"
             rel="noopener noreferrer"
