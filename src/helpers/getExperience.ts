@@ -1,5 +1,5 @@
 const getExperience = ()=>{
-    const startDate = new Date('2021-12-01'); 
+    const startDate = new Date('2022-03-01'); 
 const endDate = new Date(); 
 
 const msInYear = 1000 * 60 * 60 * 24 * 365.25;
