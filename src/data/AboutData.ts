@@ -1,3 +1,4 @@
+import getExperience from '../helpers/getExperience'
 export default {
   title: 'About',
   subtitle: 'Me',
@@ -8,7 +9,7 @@ export default {
   ],
   details: [
     {label: 'Location', value: 'Based in Rajkot'},
-    {label: 'Experience', value: '3.5+ Years Experience'}
+    {label: 'Experience', value: `${getExperience()}+ Years Experience`}
   ],
   qualities: [
     {

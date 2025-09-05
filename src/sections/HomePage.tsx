@@ -1,7 +1,7 @@
 import React, {useEffect, useState, lazy, Suspense} from 'react'
 import {motion} from 'framer-motion'
 import {ChevronDown, ArrowRight} from 'lucide-react'
-
+import getExperience from '../helpers/getExperience'
 import isMinimal from '../helpers/isMinimal'
 import {Button} from '../components'
 
@@ -17,7 +17,7 @@ const Data = {
   greeting: "Hi, I'm",
   name: 'Yogesh Solanki',
   typingTexts: ['Crafting seamless mobile and web experiences'],
-  description: `With over 3.5 years of hands-on experience in React, React Native, and TypeScript, I specialize in building user-focused applications that feel fast, intuitive, and engaging. I'm constantly exploring modern front-end and mobile technologies, driven by a deep curiosity and love for clean, scalable design`,
+  description: `With over ${getExperience()}+ years of hands-on experience in React, React Native, and TypeScript, I specialize in building user-focused applications that feel fast, intuitive, and engaging. I'm constantly exploring modern front-end and mobile technologies, driven by a deep curiosity and love for clean, scalable design`,
   scrollIndicatorText: 'Scroll to explore'
 }
 
