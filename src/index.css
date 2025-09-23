@@ -1,5 +1,17 @@
 @import 'tailwindcss';
 
+/* Prevent horizontal overflow globally */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Ensure all elements respect container boundaries */
+* {
+  box-sizing: border-box;
+}
+
 /* Fix for any animations that might cause overflow */
 .motion-safe\:animate-none {
   animation: none !important;

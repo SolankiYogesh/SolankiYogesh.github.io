@@ -1,6 +1,6 @@
 import Github from '../assets/svgs/Github'
-import Linkedin from '../assets/svgs/Linkedin'
 import Instagram from '../assets/svgs/Instagram'
+import Linkedin from '../assets/svgs/Linkedin'
 import Mail from '../assets/svgs/Mail'
 export default [
   {

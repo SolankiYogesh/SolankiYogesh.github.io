@@ -1,8 +1,8 @@
-import React, {useEffect, useMemo, useState, memo} from 'react'
-import {Cloud, fetchSimpleIcons, renderSimpleIcon} from 'react-icon-cloud'
+import React, {memo, useEffect, useMemo, useState} from 'react'
 import type {SimpleIcon} from 'react-icon-cloud'
+import {Cloud, fetchSimpleIcons, renderSimpleIcon} from 'react-icon-cloud'
 
-interface IconData {
+type IconData = {
   simpleIcons: Record<string, SimpleIcon>
   [key: string]: unknown
 }
@@ -91,15 +91,16 @@ const ThreeDModel: React.FC = () => {
           setData(result)
           setLoading(false)
         })
-        .catch((error) => {
-          console.error('Error fetching icons:', error)
+        .catch((_) => {
           setLoading(false)
         })
     }
   }, [])
 
   const renderedIcons = useMemo(() => {
-    if (!data) return null
+    if (!data) {
+      return null
+    }
     return Object.values(data.simpleIcons).map((icon) => renderCustomIcon(icon, theme))
   }, [data, theme])
 

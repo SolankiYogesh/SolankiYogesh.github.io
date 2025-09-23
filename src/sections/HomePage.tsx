@@ -1,15 +1,16 @@
-import React, {useEffect, useState, lazy, Suspense} from 'react'
 import {motion} from 'framer-motion'
-import {ChevronDown, ArrowRight} from 'lucide-react'
+import {ArrowRight, ChevronDown} from 'lucide-react'
+import {lazy, Suspense, useEffect, useState} from 'react'
+
+import {Button} from '../components'
 import getExperience from '../helpers/getExperience'
 import isMinimal from '../helpers/isMinimal'
-import {Button} from '../components'
 
 const ThreeDModel = isMinimal
   ? () => null
   : lazy(() => import('../components/ThreeDModel').then((mod) => ({default: mod.default})))
 
-interface HomeProps {
+type HomeProps = {
   onConnectClick: (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => void
 }
 
@@ -27,7 +28,9 @@ const HomePage = ({onConnectClick}: HomeProps) => {
   const [currentPhrase, setCurrentPhrase] = useState(0)
 
   useEffect(() => {
-    if (isMinimal) return
+    if (isMinimal) {
+      return
+    }
 
     if (index < Data.typingTexts[currentPhrase].length) {
       const timeout = setTimeout(() => {
@@ -70,12 +73,12 @@ const HomePage = ({onConnectClick}: HomeProps) => {
       className="min-h-screen w-full flex items-center relative pt-24 md:pt-24 lg:pt-16 pb-16 md:pb-12 overflow-hidden"
     >
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-900 via-gray-900 to-gray-800" />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800" />
 
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: `radial-gradient(circle at center, rgba(74, 222, 128, 0.1) 0%, transparent 8%)`,
+            backgroundImage: `radial-gradient(circle at center, rgba(59, 130, 246, 0.1) 0%, transparent 8%)`,
             backgroundSize: '40px 40px'
           }}
         />
@@ -94,7 +97,7 @@ const HomePage = ({onConnectClick}: HomeProps) => {
         />
 
         <motion.div
-          className="absolute bottom-1/4 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl opacity-40"
+          className="absolute bottom-1/4 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl opacity-40"
           animate={{
             x: [0, -10, 0],
             y: [0, 15, 0]
@@ -120,7 +123,7 @@ const HomePage = ({onConnectClick}: HomeProps) => {
               variants={itemVariants}
             >
               <span className="text-white">{Data.greeting} </span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-500">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
                 {Data.name}
               </span>
             </motion.h1>
@@ -128,19 +131,19 @@ const HomePage = ({onConnectClick}: HomeProps) => {
             <motion.div variants={itemVariants} className="h-12 mb-8 overflow-hidden">
               <div className="relative h-full flex items-center justify-center lg:justify-start">
                 {isMinimal ? (
-                  <span className="text-xl sm:text-2xl text-gray-300 flex justify-center flex-wrap">
-                    <span className="mr-2">I&apos;m passionate about</span>
-                    <span className="text-transparent bg-clip-text  bg-gradient-to-r from-emerald-400 to-blue-500">
+                  <span className="text-xl sm:text-2xl text-slate-300 flex justify-center flex-wrap">
+                    <span className="mr-2">I'm passionate about</span>
+                    <span className="text-transparent bg-clip-text  bg-gradient-to-r from-blue-400 to-purple-500">
                       {Data.typingTexts[0]}
                     </span>
                   </span>
                 ) : (
-                  <span className="text-xl text-[19px] text-gray-300 flex flex-wrap">
-                    <span className="mr-2">I&apos;m passionate about</span>
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-500">
+                  <span className="text-xl text-[19px] text-slate-300 flex flex-wrap">
+                    <span className="mr-2">I'm passionate about</span>
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
                       {text}
                     </span>
-                    <span className="animate-blink ml-1 h-6 w-0.5 bg-emerald-400 self-center"></span>
+                    <span className="animate-blink ml-1 h-6 w-0.5 bg-blue-400 self-center"></span>
                   </span>
                 )}
               </div>
@@ -148,7 +151,7 @@ const HomePage = ({onConnectClick}: HomeProps) => {
 
             <motion.p
               variants={itemVariants}
-              className="text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 mb-8"
+              className="text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 mb-8"
             >
               {Data.description}
             </motion.p>
@@ -202,7 +205,7 @@ const HomePage = ({onConnectClick}: HomeProps) => {
                 <ThreeDModel />
               </Suspense>
 
-              <div className="absolute -bottom-12 left-1/2 transform -translate-x-1/2 w-48 h-12 bg-gradient-to-t from-gray-900 to-transparent blur-lg"></div>
+              <div className="absolute -bottom-12 left-1/2 transform -translate-x-1/2 w-48 h-12 bg-gradient-to-t from-slate-900 to-transparent blur-lg"></div>
             </motion.div>
           )}
         </div>
@@ -214,9 +217,9 @@ const HomePage = ({onConnectClick}: HomeProps) => {
         animate={{opacity: 1}}
         transition={{delay: 1.5}}
       >
-        <span className="text-gray-400 text-sm mb-2">{Data.scrollIndicatorText}</span>
+        <span className="text-slate-400 text-sm mb-2">{Data.scrollIndicatorText}</span>
         <motion.div animate={{y: [0, 8, 0]}} transition={{duration: 1.5, repeat: Infinity}}>
-          <ChevronDown className="text-emerald-400" size={24} />
+          <ChevronDown className="text-blue-400" size={24} />
         </motion.div>
       </motion.div>
     </section>

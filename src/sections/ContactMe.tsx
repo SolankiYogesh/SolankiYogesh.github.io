@@ -1,7 +1,7 @@
 import {motion} from 'framer-motion'
 
-import isMinimal from '../helpers/isMinimal'
 import SocialData from '../data/SocialData'
+import isMinimal from '../helpers/isMinimal'
 
 const ConnectMe = () => {
   const containerVariants = {
@@ -40,7 +40,7 @@ const ConnectMe = () => {
 
       return (
         <motion.div
-          key={index}
+          key={`${index.toString()}`}
           variants={itemVariants}
           whileHover={{
             y: -8,

@@ -1,10 +1,10 @@
-import React, {useState} from 'react'
-
 import {motion} from 'framer-motion'
 import {ExternalLink} from 'lucide-react'
-import ProjectData from '../data/ProjectData'
-import {Button} from '../components'
+import {useState} from 'react'
+
 import Github from '../assets/svgs/Github'
+import {Button} from '../components'
+import ProjectData from '../data/ProjectData'
 
 const projects = ProjectData
 
@@ -27,7 +27,7 @@ const Projects: React.FC = () => {
     visible: {
       opacity: 1,
       y: 0,
-      transition: {duration: 0.6, ease: 'easeOut'}
+      transition: {duration: 0.6}
     }
   }
 
@@ -39,6 +39,14 @@ const Projects: React.FC = () => {
       TypeScript: 'bg-blue-600/20 text-blue-300 border-blue-600/20',
       Kotlin: 'bg-orange-500/20 text-orange-300 border-orange-500/20',
       'Graph QL': 'bg-pink-500/20 text-pink-300 border-pink-500/20',
+      'Turbo Modules': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/20',
+      iOS: 'bg-gray-500/20 text-gray-300 border-gray-500/20',
+      Android: 'bg-green-500/20 text-green-300 border-green-500/20',
+      Template: 'bg-amber-500/20 text-amber-300 border-amber-500/20',
+      CLI: 'bg-rose-500/20 text-rose-300 border-rose-500/20',
+      Utility: 'bg-teal-500/20 text-teal-300 border-teal-500/20',
+      'UI Component': 'bg-violet-500/20 text-violet-300 border-violet-500/20',
+      Animation: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/20',
       React: 'bg-blue-500/20 text-blue-300 border-blue-500/20', // fallback
       Tailwind: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/20',
       Flutter: 'bg-blue-400/20 text-blue-300 border-blue-400/20',
@@ -50,9 +58,9 @@ const Projects: React.FC = () => {
 
   return (
     <section id="projects" className="py-24 relative">
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent" />
-      <div className="absolute -right-20 top-1/3 w-72 h-72 bg-emerald-500/5 rounded-full blur-3xl" />
-      <div className="absolute -left-20 bottom-1/3 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl" />
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 to-transparent" />
+      <div className="absolute -right-20 top-1/3 w-72 h-72 bg-blue-500/5 rounded-full blur-3xl" />
+      <div className="absolute -left-20 bottom-1/3 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -64,13 +72,13 @@ const Projects: React.FC = () => {
         >
           <h2 className="text-3xl md:text-4xl font-bold text-white">
             My{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
               Projects
             </span>
           </h2>
-          <div className="mt-4 h-1 w-20 bg-gradient-to-r from-emerald-400 to-blue-500 mx-auto rounded-full" />
-          <p className="mt-6 text-gray-300 max-w-2xl mx-auto">
-            Here&apos;s a selection of projects that showcase my skills and passion for building
+          <div className="mt-4 h-1 w-20 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full" />
+          <p className="mt-6 text-slate-300 max-w-2xl mx-auto">
+            Here's a selection of projects that showcase my skills and passion for building
             exceptional digital experiences across different platforms.
           </p>
         </motion.div>
@@ -91,11 +99,11 @@ const Projects: React.FC = () => {
               onMouseLeave={() => setHoveredProject(null)}
             >
               <div
-                className={`bg-gray-800/30 backdrop-blur-sm rounded-2xl overflow-hidden border transition-all duration-500 h-full flex flex-col
+                className={`bg-slate-800/30 backdrop-blur-sm rounded-2xl overflow-hidden border transition-all duration-500 h-full flex flex-col
                 ${
                   hoveredProject === project.id
-                    ? 'border-emerald-500/50 shadow-xl shadow-emerald-500/10 translate-y-[-5px]'
-                    : 'border-gray-700/50 shadow-lg shadow-black/20'
+                    ? 'border-blue-500/50 shadow-xl shadow-blue-500/10 translate-y-[-5px]'
+                    : 'border-slate-700/50 shadow-lg shadow-black/20'
                 }`}
               >
                 <div className="relative overflow-hidden aspect-video">
@@ -115,18 +123,18 @@ const Projects: React.FC = () => {
                     <h3 className="text-xl font-semibold text-white">{project.title}</h3>
 
                     {project.type && (
-                      <div className="inline-flex items-center justify-center bg-emerald-500/10 text-emerald-300 border-emerald-500/20 text-xs font-semibold px-2 py-0.5 rounded-full shadow-inner">
+                      <div className="inline-flex items-center justify-center bg-blue-500/10 text-blue-300 border-blue-500/20 text-xs font-semibold px-2 py-0.5 rounded-full shadow-inner">
                         {project.type}
                       </div>
                     )}
                   </div>
 
-                  <p className="mt-2 text-gray-300 flex-grow">{project.description}</p>
+                  <p className="mt-2 text-slate-300 flex-grow">{project.description}</p>
 
                   <div className="mt-5 flex flex-wrap gap-2">
-                    {project.tags.map((tag, tagIndex) => (
+                    {project.tags.map((tag) => (
                       <span
-                        key={tagIndex}
+                        key={tag}
                         className={`px-2.5 py-1 text-xs rounded-full border ${getTagColor(tag)}`}
                       >
                         {tag}
@@ -141,7 +149,7 @@ const Projects: React.FC = () => {
                           href={project.liveLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center text-gray-300 hover:text-emerald-400 transition-colors duration-300"
+                          className="flex items-center text-slate-300 hover:text-blue-400 transition-colors duration-300"
                           aria-label={`View live demo of ${project.title}`}
                         >
                           <ExternalLink size={18} className="mr-1.5" />

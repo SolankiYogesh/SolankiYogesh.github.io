@@ -10,7 +10,6 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 import pluginReact from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
 
-
 // enable below plugin when only required like you want to vite exports (react-refresh) // written by yogesh
 // import reactRefresh from 'eslint-plugin-react-refresh'
 import sortImports from 'eslint-plugin-simple-import-sort'
@@ -23,11 +22,7 @@ const __dirname = path.dirname(__filename)
 
 export default [
   {
-    ignores: [
-      'commitlint.config.mjs',
-      'eslint.config.mjs',,
-      '**/dist/',
-    ]
+    ignores: ['commitlint.config.mjs', 'eslint.config.mjs', , '**/dist/']
   },
   ...tseslint.config(
     {
@@ -36,7 +31,7 @@ export default [
         ecmaVersion: 'latest',
         sourceType: 'module',
         parserOptions: {
-          project: path.join(__dirname, 'tsconfig.json'),
+          project: path.join(__dirname, 'tsconfig.app.json'),
           tsconfigRootDir: __dirname,
           ecmaVersion: 'latest',
           sourceType: 'module'
@@ -45,7 +40,6 @@ export default [
     },
     {
       plugins: {
-    
         'react-hooks': fixupPluginRules(reactHooks),
         'simple-import-sort': sortImports,
         airbnb: fixupPluginRules(airbnb),
@@ -223,9 +217,7 @@ export default [
           typescript: {
             alwaysTryTypes: true,
 
-            project: [
-              './tsconfig.json',
-            ]
+            project: ['./tsconfig.app.json']
           },
           'babel-module': {allowExistingDirectories: true}
         },

@@ -1,7 +1,8 @@
 import {AnimatePresence, motion} from 'framer-motion'
+
 import Links from '../data/Links'
 
-interface MobileNavBarProps {
+type MobileNavBarProps = {
   menuOpen: boolean
   activeSection: string
   setMenuOpen: (menuOpen: boolean) => void
@@ -29,7 +30,7 @@ const MobileNavBar = ({menuOpen, activeSection, setMenuOpen}: MobileNavBarProps)
           className="fixed inset-0 z-40 lg:hidden"
         >
           <motion.div
-            className="absolute inset-0 bg-gray-900/95 backdrop-blur-lg"
+            className="absolute inset-0 bg-slate-900/95 backdrop-blur-lg"
             initial={{opacity: 0}}
             animate={{opacity: 1}}
             exit={{opacity: 0}}
@@ -37,8 +38,8 @@ const MobileNavBar = ({menuOpen, activeSection, setMenuOpen}: MobileNavBarProps)
           />
 
           <div className="relative h-full flex flex-col items-center justify-center">
-            <div className="absolute top-1/4 left-1/4 w-40 h-40 bg-emerald-500/20 rounded-full blur-3xl" />
-            <div className="absolute bottom-1/3 right-1/3 w-40 h-40 bg-blue-500/20 rounded-full blur-3xl" />
+            <div className="absolute top-1/4 left-1/4 w-40 h-40 bg-blue-500/20 rounded-full blur-3xl" />
+            <div className="absolute bottom-1/3 right-1/3 w-40 h-40 bg-purple-500/20 rounded-full blur-3xl" />
 
             <div className="flex flex-col items-center space-y-8 relative z-10">
               {Links.map((link, i) => (
@@ -46,11 +47,11 @@ const MobileNavBar = ({menuOpen, activeSection, setMenuOpen}: MobileNavBarProps)
                   <a
                     href={`#${link.href}`}
                     onClick={handleLinkClick}
-                    className={`text-3xl font-medium transition-all duration-300 hover:text-emerald-400 relative
+                    className={`text-3xl font-medium transition-all duration-300 hover:text-blue-400 relative
                       ${
                         activeSection === link.href
-                          ? 'text-emerald-400 font-semibold'
-                          : 'text-gray-200'
+                          ? 'text-blue-400 font-semibold'
+                          : 'text-slate-200'
                       }`}
                   >
                     {link.label}

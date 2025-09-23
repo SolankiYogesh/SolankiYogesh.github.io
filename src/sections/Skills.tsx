@@ -1,8 +1,7 @@
-import React from 'react'
-
 import {motion} from 'framer-motion'
-import isMinimal from '../helpers/isMinimal'
+
 import SkillData from '../data/SkillData'
+import isMinimal from '../helpers/isMinimal'
 
 const CategoryIcons = {
   Frontend: () => (
@@ -159,7 +158,7 @@ const Skills: React.FC = () => {
 
   return (
     <section id="skills" className="py-24 relative">
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent"></div>
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500/20 to-transparent"></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           className="text-center mb-16"
@@ -170,12 +169,12 @@ const Skills: React.FC = () => {
         >
           <h2 className="text-3xl md:text-4xl font-bold text-white">
             Technical{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
               Skills
             </span>
           </h2>
-          <div className="mt-4 h-1 w-20 bg-gradient-to-r from-emerald-400 to-blue-500 mx-auto rounded-full" />
-          <p className="mt-6 text-gray-300 max-w-2xl mx-auto">
+          <div className="mt-4 h-1 w-20 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full" />
+          <p className="mt-6 text-slate-300 max-w-2xl mx-auto">
             I&apos;ve gained proficiency in various technologies throughout my career. Here are the
             key tools and frameworks I use to build exceptional products.
           </p>
@@ -189,9 +188,9 @@ const Skills: React.FC = () => {
               whileInView={sectionVariants.animate}
               transition={isMinimal ? {} : {duration: 0.5, delay: index * 0.1}}
               viewport={{once: true, margin: '-100px'}}
-              className="bg-gray-800/40 backdrop-blur-sm rounded-2xl p-6 border border-gray-700/50 hover:border-emerald-500/30 transition-all duration-300 shadow-lg"
+              className="bg-slate-800/40 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50 hover:border-blue-500/30 transition-all duration-300 shadow-lg"
             >
-              <h3 className="text-xl font-semibold text-gray-200 mb-4 flex items-center gap-2">
+              <h3 className="text-xl font-semibold text-slate-200 mb-4 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-md flex items-center justify-center">
                   {getCategoryIcon(skillGroup.category)}
                 </span>
@@ -200,9 +199,9 @@ const Skills: React.FC = () => {
 
               <div className="flex flex-wrap gap-2">
                 {skillGroup.technologies.map((tech, techIndex) => (
-                  <div key={techIndex} className="group relative duration-300">
+                  <div key={`${techIndex.toString()}`} className="group relative duration-300">
                     <div
-                      className="flex items-center gap-2 px-3 py-2 bg-gray-800/70 rounded-full border border-gray-700 hover:border-emerald-500/50 transition-all duration-300 shadow-md hover:shadow-emerald-500/10"
+                      className="flex items-center gap-2 px-3 py-2 bg-slate-800/70 rounded-full border border-slate-700 hover:border-blue-500/50 transition-all duration-300 shadow-md hover:shadow-blue-500/10"
                       style={generateShadowStyle(tech.color)}
                     >
                       <img
@@ -213,7 +212,7 @@ const Skills: React.FC = () => {
                         className="w-4 h-4"
                         style={{filter: 'brightness(1.2)'}}
                       />
-                      <span className="text-sm text-gray-300">{tech.name}</span>
+                      <span className="text-sm text-slate-300">{tech.name}</span>
                     </div>
                     <div
                       className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-4/5 h-2 rounded-full bg-black/20 blur-sm opacity-50 transition-opacity duration-300 group-hover:opacity-70"

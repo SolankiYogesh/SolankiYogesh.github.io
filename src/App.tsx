@@ -1,8 +1,7 @@
-import React, {useState, useEffect, useCallback} from 'react'
-
 import {Menu, X} from 'lucide-react'
+import {useCallback, useEffect, useState} from 'react'
 
-import {AboutMe, ConnectMe, Footer, Header, HomePage, Projects, Skills} from './sections'
+import {AboutMe, ConnectMe, Footer, Header, HomePage, Packages, Projects, Skills} from './sections'
 import MobileNavBar from './sections/MobileHeader'
 
 const App = () => {
@@ -51,7 +50,9 @@ const App = () => {
     [scrollToSection]
   )
 
-  if (!mounted) return null
+  if (!mounted) {
+    return null
+  }
 
   return (
     <div className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 min-h-screen text-gray-200">
@@ -77,6 +78,7 @@ const App = () => {
         />
         <AboutMe />
         <Projects />
+        <Packages />
         <Skills />
         <ConnectMe />
       </main>
