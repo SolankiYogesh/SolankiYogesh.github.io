@@ -72,6 +72,26 @@ body {
   font-family: var(--font-geist-sans);
 }
 
+/* Hide scrollbar but maintain functionality */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for Firefox */
+* {
+  scrollbar-width: none;
+}
+
+/* Ensure scrolling still works */
+html {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
 @keyframes gradientBorder {
   0% {
     background-position: 0% 50%;

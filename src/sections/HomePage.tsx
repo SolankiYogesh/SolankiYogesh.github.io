@@ -218,8 +218,13 @@ const HomePage = ({onConnectClick}: HomeProps) => {
         transition={{delay: 1.5}}
       >
         <span className="text-slate-400 text-sm mb-2">{Data.scrollIndicatorText}</span>
-        <motion.div animate={{y: [0, 8, 0]}} transition={{duration: 1.5, repeat: Infinity}}>
-          <ChevronDown className="text-blue-400" size={24} />
+        <motion.div
+          animate={{y: [0, 8, 0]}}
+          transition={{duration: 1.5, repeat: Infinity}}
+          className="relative"
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full blur-sm opacity-50"></div>
+          <ChevronDown className="text-blue-400 relative z-10" size={24} />
         </motion.div>
       </motion.div>
     </section>
