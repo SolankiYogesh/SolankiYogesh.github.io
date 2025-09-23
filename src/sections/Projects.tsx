@@ -1,12 +1,9 @@
-import {motion} from 'framer-motion'
-import {ExternalLink} from 'lucide-react'
+import {AnimatePresence, motion} from 'framer-motion'
+import {ExternalLink, Github} from 'lucide-react'
 import {useState} from 'react'
 
-import Github from '../assets/svgs/Github'
 import {Button} from '../components'
 import ProjectData from '../data/ProjectData'
-
-const projects = ProjectData
 
 const Projects: React.FC = () => {
   const [hoveredProject, setHoveredProject] = useState<number | null>(null)
@@ -17,17 +14,19 @@ const Projects: React.FC = () => {
       opacity: 1,
       transition: {
         staggerChildren: 0.1,
-        delayChildren: 0.3
+        delayChildren: 0.2
       }
     }
   }
 
   const cardVariants = {
-    hidden: {opacity: 0, y: 20},
+    hidden: {opacity: 0, y: 30},
     visible: {
       opacity: 1,
       y: 0,
-      transition: {duration: 0.6}
+      transition: {
+        duration: 0.6
+      }
     }
   }
 
@@ -47,135 +46,177 @@ const Projects: React.FC = () => {
       Utility: 'bg-teal-500/20 text-teal-300 border-teal-500/20',
       'UI Component': 'bg-violet-500/20 text-violet-300 border-violet-500/20',
       Animation: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/20',
-      React: 'bg-blue-500/20 text-blue-300 border-blue-500/20', // fallback
+      React: 'bg-blue-500/20 text-blue-300 border-blue-500/20',
       Tailwind: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/20',
       Flutter: 'bg-blue-400/20 text-blue-300 border-blue-400/20',
-      default: 'bg-gray-600/20 text-gray-300 border-gray-600/20'
+      Frontend: 'bg-blue-500/20 text-blue-300 border-blue-500/20',
+      Backend: 'bg-green-500/20 text-green-300 border-green-500/20',
+      Mobile: 'bg-purple-500/20 text-purple-300 border-purple-500/20',
+      default: 'bg-slate-600/20 text-slate-300 border-slate-600/20'
     }
-
     return tagColors[tag] || tagColors.default
   }
 
   return (
-    <section id="projects" className="py-24 relative">
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 to-transparent" />
-      <div className="absolute -right-20 top-1/3 w-72 h-72 bg-blue-500/5 rounded-full blur-3xl" />
-      <div className="absolute -left-20 bottom-1/3 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl" />
+    <section id="projects" className="py-24 relative overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent" />
+      <div className="absolute -right-20 top-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl" />
+      <div className="absolute -left-20 bottom-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-64 bg-gradient-to-r from-blue-500/5 to-purple-500/5 blur-3xl" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Header Section */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-12"
           initial={{opacity: 0, y: 20}}
           whileInView={{opacity: 1, y: 0}}
           viewport={{once: true, margin: '-100px'}}
-          transition={{duration: 0.5}}
+          transition={{duration: 0.6}}
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-white">
-            My{' '}
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
+            Featured{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
               Projects
             </span>
           </h2>
-          <div className="mt-4 h-1 w-20 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full" />
-          <p className="mt-6 text-slate-300 max-w-2xl mx-auto">
-            Here's a selection of projects that showcase my skills and passion for building
-            exceptional digital experiences across different platforms.
+          <div className="mt-6 h-1 w-24 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full" />
+          <p className="mt-8 text-slate-300 text-lg max-w-3xl mx-auto leading-relaxed">
+            Explore my portfolio of innovative applications and solutions. Each project represents
+            unique challenges solved with modern technologies and user-centered design principles.
           </p>
         </motion.div>
 
+        {/* Projects Grid */}
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{once: true, margin: '-100px'}}
         >
-          {projects.map((project) => (
-            <motion.div
-              key={project.id}
-              variants={cardVariants}
-              className="group h-full"
-              onMouseEnter={() => setHoveredProject(project.id)}
-              onMouseLeave={() => setHoveredProject(null)}
-            >
-              <div
-                className={`bg-slate-800/30 backdrop-blur-sm rounded-2xl overflow-hidden border transition-all duration-500 h-full flex flex-col
-                ${
-                  hoveredProject === project.id
-                    ? 'border-blue-500/50 shadow-xl shadow-blue-500/10 translate-y-[-5px]'
-                    : 'border-slate-700/50 shadow-lg shadow-black/20'
-                }`}
+          <AnimatePresence mode="wait">
+            {ProjectData.map((project) => (
+              <motion.div
+                key={project.id}
+                layout
+                variants={cardVariants}
+                initial="hidden"
+                animate="visible"
+                exit="hidden"
+                className="group"
+                onMouseEnter={() => setHoveredProject(project.id)}
+                onMouseLeave={() => setHoveredProject(null)}
               >
-                <div className="relative overflow-hidden aspect-video">
-                  <img
-                    src={project.thumbnail}
-                    alt={project.title}
-                    style={{
-                      backgroundColor: project.bgColor
-                    }}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-contain transition-transform duration-700 size-full"
-                  />
-                </div>
+                <div
+                  className={`relative bg-slate-800/40 backdrop-blur-sm rounded-3xl overflow-hidden border-2 transition-all duration-500 h-full flex flex-col group
+                  ${
+                    hoveredProject === project.id
+                      ? 'border-blue-500/60 shadow-2xl shadow-blue-500/20 translate-y-[-8px] scale-105'
+                      : 'border-slate-700/30 shadow-xl shadow-black/10'
+                  }`}
+                >
+                  {/* Project Image */}
+                  <div className="relative overflow-hidden aspect-video">
+                    <img
+                      src={project.thumbnail}
+                      alt={project.title}
+                      style={{backgroundColor: project.bgColor}}
+                      className="object-contain w-full h-full"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
 
-                <div className="p-6 pt-4 flex flex-col flex-grow">
-                  <div className="flex items-center space-x-2">
-                    <h3 className="text-xl font-semibold text-white">{project.title}</h3>
-
-                    {project.type && (
-                      <div className="inline-flex items-center justify-center bg-blue-500/10 text-blue-300 border-blue-500/20 text-xs font-semibold px-2 py-0.5 rounded-full shadow-inner">
-                        {project.type}
-                      </div>
-                    )}
+                    {/* Hover Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   </div>
 
-                  <p className="mt-2 text-slate-300 flex-grow">{project.description}</p>
+                  {/* Content */}
+                  <div className="p-6 flex flex-col flex-grow">
+                    <div className="flex items-start justify-between mb-3">
+                      <h3 className="text-xl font-bold text-white leading-tight">
+                        {project.title}
+                      </h3>
+                      {project.type && (
+                        <span className="px-2 py-1 bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full text-xs font-medium">
+                          {project.type}
+                        </span>
+                      )}
+                    </div>
 
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className={`px-2.5 py-1 text-xs rounded-full border ${getTagColor(tag)}`}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                    <p className="text-slate-300 text-sm leading-relaxed mb-4 flex-grow">
+                      {project.description}
+                    </p>
 
-                  <div className="mt-6 flex justify-between items-center">
-                    <div className="flex space-x-4">
+                    {/* Tags */}
+                    <div className="flex flex-wrap gap-1.5 mb-4">
+                      {project.tags.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className={`px-2 py-1 text-xs rounded-full border ${getTagColor(tag)}`}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                      {project.tags.length > 3 && (
+                        <span className="px-2 py-1 text-xs text-slate-400 bg-slate-700/50 rounded-full border border-slate-600/50">
+                          +{project.tags.length - 3}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex justify-between items-center pt-4 border-t border-slate-700/50">
                       {project.liveLink && (
                         <a
                           href={project.liveLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center text-slate-300 hover:text-blue-400 transition-colors duration-300"
-                          aria-label={`View live demo of ${project.title}`}
+                          className="flex items-center gap-2 text-slate-300 hover:text-blue-400 transition-colors duration-300 group/link"
                         >
-                          <ExternalLink size={18} className="mr-1.5" />
-                          <span>Live Demo</span>
+                          <ExternalLink size={16} />
+                          <span className="text-sm font-medium">Live Demo</span>
+                          <motion.div
+                            className="w-0 group-hover/link:w-4 h-px bg-blue-400 transition-all duration-300"
+                            initial={{width: 0}}
+                            whileHover={{width: 16}}
+                          />
                         </a>
                       )}
+                      <div className="text-slate-400 text-xs">
+                        {project.tags.length} technologies
+                      </div>
                     </div>
                   </div>
+
+                  {/* Glow Effect */}
+                  <div
+                    className={`absolute inset-0 rounded-3xl bg-gradient-to-r from-blue-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl -z-10`}
+                  />
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </motion.div>
 
-        <div className="mt-16 text-center">
+        {/* View More Button */}
+        <motion.div
+          className="mt-16 text-center"
+          initial={{opacity: 0, y: 20}}
+          whileInView={{opacity: 1, y: 0}}
+          viewport={{once: true, margin: '-50px'}}
+          transition={{delay: 0.3}}
+        >
           <Button
             href="https://github.com/SolankiYogesh"
-            label="View More Projects"
-            icon={<Github width={18} height={18} />}
+            label="Explore More Projects"
+            icon={<Github size={18} />}
             variant="secondary"
             target="_blank"
             rel="noopener noreferrer"
             iconType="default"
             className="inline-flex"
           />
-        </div>
+        </motion.div>
       </div>
     </section>
   )

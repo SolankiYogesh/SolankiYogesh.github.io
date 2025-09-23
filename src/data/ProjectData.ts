@@ -1,15 +1,5 @@
 export default [
   {
-    id: 1,
-    title: 'Gam Ni Vato',
-    description: `Gam Ni Vato is a comprehensive application designed specifically for farmers, bringing together essential tools and resources to simplify and enhance their daily lives. Whether you're looking to sell your farming products, find the latest market prices, or connect with nearby dealers, Gam Ni Vato has you covered.`,
-    tags: ['React Native', 'TypeScript'],
-    liveLink: 'https://play.google.com/store/apps/details?id=com.gamnivato&hl=en',
-    type: 'Frontend',
-    thumbnail: new URL('../assets/logo.png', import.meta.url).href,
-    bgColor: '#ffffff'
-  },
-  {
     id: 2,
     title: 'Reeva',
     description: `Reeva helps agents draft contracts quickly using AI. It includes an AI chat assistant that guides them step by step while
@@ -31,5 +21,25 @@ Scores are displayed on a dynamic leaderboard for real-time competition!`,
     type: 'Frontend',
     thumbnail: new URL('../assets/klipzy.png', import.meta.url).href,
     bgColor: '#0a0908'
+  },
+  {
+    id: 1,
+    title: 'Gam Ni Vato',
+    description: `Gam Ni Vato is a comprehensive application designed specifically for farmers, bringing together essential tools and resources to simplify and enhance their daily lives. Whether you're looking to sell your farming products, find the latest market prices, or connect with nearby dealers, Gam Ni Vato has you covered.`,
+    tags: ['React Native', 'TypeScript'],
+    liveLink: 'https://play.google.com/store/apps/details?id=com.gamnivato&hl=en',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/gamnivato.png', import.meta.url).href,
+    bgColor: '#ffffff'
+  },
+  {
+    id: 4,
+    title: 'Handy Man',
+    description: `For finding handyman like plumber, electricians, mechanic, any thing that can be fixed by handyman and to register yourself as a handyman`,
+    tags: ['Vite JS', 'React JS', 'TypeScript', 'Kotlin'],
+    liveLink: 'https://play.google.com/store/apps/details?id=com.sy.handyman&hl=en_IN',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/handyman.webp', import.meta.url).href,
+    bgColor: '#e23b49'
   }
 ]
