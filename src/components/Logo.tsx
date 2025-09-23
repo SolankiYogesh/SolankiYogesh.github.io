@@ -8,7 +8,7 @@ const Logo: React.FC = () => {
       whileHover={{rotate: [0, 2, -2, 0], transition: {duration: 0.4}}}
     >
       <motion.span
-        className="font-mono text-emerald-400 text-xl"
+        className="font-mono text-blue-400 text-xl"
         initial={{x: -10, opacity: 0}}
         animate={{x: 0, opacity: 1}}
         transition={{duration: 0.3}}
@@ -25,7 +25,7 @@ const Logo: React.FC = () => {
         {'SY'}
       </motion.span>
       <motion.span
-        className="font-mono text-emerald-400 text-xl"
+        className="font-mono text-blue-400 text-xl"
         initial={{x: 8, opacity: 0}}
         animate={{x: 0, opacity: 1}}
         transition={{duration: 0.3, delay: 0.2}}
