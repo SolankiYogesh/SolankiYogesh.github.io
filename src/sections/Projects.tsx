@@ -1,5 +1,5 @@
 import {AnimatePresence, motion} from 'framer-motion'
-import {ExternalLink, Github} from 'lucide-react'
+import {Download, ExternalLink, Github, Globe, Play, Smartphone} from 'lucide-react'
 import {useState} from 'react'
 
 import {Button} from '../components'
@@ -55,6 +55,52 @@ const Projects: React.FC = () => {
       default: 'bg-slate-600/20 text-slate-300 border-slate-600/20'
     }
     return tagColors[tag] || tagColors.default
+  }
+
+  const getProjectButtonConfig = (liveLink: string) => {
+    if (!liveLink) {
+      return null
+    }
+
+    // Detect project type based on URL
+    if (liveLink.includes('play.google.com')) {
+      return {
+        label: 'Play Store',
+        icon: <Play size={14} />,
+        color: 'from-green-500 to-emerald-500',
+        hoverColor: 'from-green-400 to-emerald-400',
+        bgColor: 'bg-green-500/20',
+        borderColor: 'border-green-500/30'
+      }
+    } else if (liveLink.includes('apps.apple.com') || liveLink.includes('itunes.apple.com')) {
+      return {
+        label: 'App Store',
+        icon: <Download size={14} />,
+        color: 'from-blue-500 to-cyan-500',
+        hoverColor: 'from-blue-400 to-cyan-400',
+        bgColor: 'bg-blue-500/20',
+        borderColor: 'border-blue-500/30'
+      }
+    } else if (liveLink.includes('github.com')) {
+      return {
+        label: 'GitHub',
+        icon: <Github size={14} />,
+        color: 'from-gray-500 to-slate-600',
+        hoverColor: 'from-gray-400 to-slate-500',
+        bgColor: 'bg-gray-500/20',
+        borderColor: 'border-gray-500/30'
+      }
+    } else {
+      // Default web app
+      return {
+        label: 'Live App',
+        icon: <Globe size={14} />,
+        color: 'from-purple-500 to-pink-500',
+        hoverColor: 'from-purple-400 to-pink-400',
+        bgColor: 'bg-purple-500/20',
+        borderColor: 'border-purple-500/30'
+      }
+    }
   }
 
   return (
@@ -167,20 +213,59 @@ const Projects: React.FC = () => {
                     {/* Actions */}
                     <div className="flex justify-between items-center pt-4 border-t border-slate-700/50">
                       {project.liveLink && (
-                        <a
+                        <motion.a
                           href={project.liveLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-slate-300 hover:text-blue-400 transition-colors duration-300 group/link"
+                          className="relative group/button overflow-hidden"
+                          whileHover={{scale: 1.05}}
+                          whileTap={{scale: 0.95}}
                         >
-                          <ExternalLink size={16} />
-                          <span className="text-sm font-medium">Live Demo</span>
-                          <motion.div
-                            className="w-0 group-hover/link:w-4 h-px bg-blue-400 transition-all duration-300"
-                            initial={{width: 0}}
-                            whileHover={{width: 16}}
+                          <div className="relative z-10">
+                            {(() => {
+                              const buttonConfig = getProjectButtonConfig(project.liveLink)
+                              if (!buttonConfig) {
+                                return null
+                              }
+
+                              return (
+                                <div
+                                  className={`flex items-center gap-2 px-4 py-2 rounded-full border backdrop-blur-sm transition-all duration-300 group-hover/button:shadow-lg ${buttonConfig.bgColor} ${buttonConfig.borderColor}`}
+                                >
+                                  {buttonConfig.icon}
+                                  <span className="text-sm font-medium text-white">
+                                    {buttonConfig.label}
+                                  </span>
+                                  <motion.div
+                                    className="w-0 group-hover/button:w-3 h-px bg-white transition-all duration-300"
+                                    initial={{width: 0}}
+                                    whileHover={{width: 12}}
+                                  />
+                                </div>
+                              )
+                            })()}
+                          </div>
+
+                          {/* Animated Gradient Background */}
+                          <div
+                            className={`absolute inset-0 rounded-full bg-gradient-to-r ${getProjectButtonConfig(project.liveLink)?.color} opacity-0 group-hover/button:opacity-100 transition-opacity duration-300 blur-sm -z-10`}
                           />
-                        </a>
+
+                          {/* Pulse Animation */}
+                          <motion.div
+                            className={`absolute inset-0 rounded-full bg-gradient-to-r ${getProjectButtonConfig(project.liveLink)?.color}`}
+                            initial={{scale: 1, opacity: 0}}
+                            whileHover={{
+                              scale: [1, 1.2, 1],
+                              opacity: [0, 0.3, 0]
+                            }}
+                            transition={{
+                              duration: 2,
+                              repeat: Infinity,
+                              repeatType: 'loop'
+                            }}
+                          />
+                        </motion.a>
                       )}
                       <div className="text-slate-400 text-xs">
                         {project.tags.length} technologies
