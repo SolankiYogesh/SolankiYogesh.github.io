@@ -39,7 +39,27 @@ Scores are displayed on a dynamic leaderboard for real-time competition!`,
     tags: ['Vite JS', 'React JS', 'TypeScript', 'Kotlin'],
     liveLink: 'https://play.google.com/store/apps/details?id=com.sy.handyman&hl=en_IN',
     type: 'Frontend',
-    thumbnail: new URL('../assets/handyman.webp', import.meta.url).href,
+    thumbnail: new URL('../assets/handyman.png', import.meta.url).href,
     bgColor: '#e23b49'
+  },
+  {
+    id: 5,
+    title: 'Alfa PTE',
+    description: `Alfa PTE is the ultimate PTE app to learn, practice and crack Pearson VUE exams like PTE Academic, PTE Academic UKVI, and PTE CORE & PTE Home. Prepare with AI-powered scoring, mock tests, smart feedback, and a personalized study plan. The app also offers free practice with highly accurate results.`,
+    tags: ['Vite JS', 'React JS', 'TypeScript', 'Kotlin', 'React Native'],
+    liveLink: 'https://play.google.com/store/apps/details?id=com.bitnet.alfapte&hl=en_IN',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/alfa.png', import.meta.url).href,
+    bgColor: 'white'
+  },
+  {
+    id: 6,
+    title: 'Firedates - Local Dating App',
+    description: `Discover FireDates – an inspiring network for real connections, local highlights, and engaging content about flirting, relationships, and life together — or solo.`,
+    tags: ['TypeScript', 'React Native'],
+    liveLink: 'https://play.google.com/store/apps/details?id=com.gbngroup.app.dating&hl=en_IN',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/Firedates.webp', import.meta.url).href,
+    bgColor: '#eb334a'
   }
 ]

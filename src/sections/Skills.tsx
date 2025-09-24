@@ -111,6 +111,7 @@ const CategoryIcons = {
       <circle cx="16" cy="9" r="1" stroke="#f59e0b" fill="#f59e0b"></circle>
     </svg>
   ),
+
   Default: () => (
     <svg
       xmlns="http://www.w3.org/2000/svg"

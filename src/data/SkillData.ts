@@ -58,6 +58,11 @@ export default [
     category: 'Backend',
     technologies: [
       {
+        name: 'D Jango',
+        color: '#00ADD8',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/refs/tags/v2.17.0/icons/django/django-plain.svg'
+      },
+      {
         name: 'Go (Learning)',
         color: '#00ADD8',
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original-wordmark.svg'

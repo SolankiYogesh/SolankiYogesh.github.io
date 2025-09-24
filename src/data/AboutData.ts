@@ -3,7 +3,7 @@ export default {
   title: 'About',
   subtitle: 'Me',
   bio: [
-    'Hi, I’m Yogesh Solanki, a passionate Mobile App Developer based in Junagadh. Over the past 3+ years, I’ve been dedicated to building responsive, user-friendly applications using React, React Native, and TypeScript, blending creativity with robust technology.',
+    `Hi, I’m Yogesh Solanki, a passionate Mobile App Developer based in Junagadh. Over the past ${getExperience()}+ years, I’ve been dedicated to building responsive, user-friendly applications using React, React Native, and TypeScript, blending creativity with robust technology.`,
     'I enjoy leading development teams and collaborating with international clients to deliver high-quality, scalable solutions that drive engagement and meet real-world needs. My curiosity fuels continuous learning — from exploring native mobile technologies like Java and Kotlin to integrating AI-powered features in apps.',
     'I spend time mentoring junior developers, researching emerging digital trends, and refining my skills to create meaningful digital experiences.'
   ],
