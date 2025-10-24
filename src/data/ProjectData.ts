@@ -61,5 +61,35 @@ Scores are displayed on a dynamic leaderboard for real-time competition!`,
     type: 'Frontend',
     thumbnail: new URL('../assets/Firedates.webp', import.meta.url).href,
     bgColor: '#eb334a'
+  },
+  {
+    id: 7,
+    title: 'Brew Talk',
+    description: `Developed a feature-rich React Native social media platform with real-time feeds, stories, user authentication, and content sharing capabilities using TypeScript, Firebase, and modern mobile development practices.`,
+    tags: ['TypeScript', 'React Native'],
+    liveLink: 'https://play.google.com/store/apps/details?id=com.brewtalk&hl=en_IN',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/brewtalk.png', import.meta.url).href,
+    bgColor: '#241a18'
+  },
+  {
+    id: 8,
+    title: 'Geaux Docs',
+    description: `Engineered a comprehensive document management platform with React Native mobile app and React web interface, featuring secure file handling, real-time collaboration, and subscription-based access using modern TypeScript architecture and shared codebase.`,
+    tags: ['TypeScript', 'React Native', 'React JS', 'Vite JS'],
+    liveLink: 'https://play.google.com/store/apps/details?id=com.geauxdocs.estateplanning&hl=en_IN',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/geauxDocs.png', import.meta.url).href,
+    bgColor: '#fff'
+  },
+  {
+    id: 9,
+    title: 'Battle Beast',
+    description: `Developed a comprehensive React Native mobile application for managing student subscriptions, tracking enrollment status, and handling billing cycles with advanced filtering, real-time data synchronization, and subscription analytics using modern TypeScript architecture.`,
+    tags: ['TypeScript', 'React Native'],
+    liveLink: 'https://play.google.com/store/apps/details?id=com.battlebeast&hl=en_IN',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/battlebeast.png', import.meta.url).href,
+    bgColor: '#fff'
   }
 ]
