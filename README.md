@@ -1,8 +1,6 @@
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=Yogesh%20Solanki&fontSize=42&fontColor=fff&animation=twinkling&fontAlignY=32&desc=Mobile%20%26%20Web%20Developer%20%7C%20React%20Native%20Specialist&descAlignY=55&descSize=16" width="100%" />
-
-</div>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SolankiYogesh/SolankiYogesh/main/header.svg" alt="Yogesh Solanki — Mobile & Web Developer" />
+</p>
 
 <div align="center">
 
@@ -14,7 +12,7 @@
 
 <div align="center">
 
-[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-solankiyogesh.github.io-60A5FA?style=for-the-badge&labelColor=0f172a)](https://SolankiYogesh.github.io)
+[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-solankiyogesh.github.io-60A5FA?style=for-the-badge&labelColor=0f172a)](https://yogesh.ciertolab.in)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0f172a)](https://www.linkedin.com/in/solanki-yogesh-06104a209/)
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-white?style=for-the-badge&logo=github&logoColor=white&labelColor=0f172a)](https://github.com/SolankiYogesh)
 [![Email](https://img.shields.io/badge/Email-Hire_Me-D14836?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0f172a)](mailto:solankiyogesh3500@gmail.com)
@@ -30,9 +28,9 @@
 const yogesh = {
   name:       "Yogesh Solanki",
   location:   "Rajkot, India 🇮🇳",
-  role:       "Mobile & Web Developer",
-  experience: "3+ years",
-  focus:      ["React Native", "React", "TypeScript"],
+  role:       "Full Stack Mobile Engineer",
+  experience: "4.5+ years",
+  focus:      ["React Native", "React", "TypeScript","FastAPI"],
 
   currentlyDoing: [
     "Shipping production React Native apps",
@@ -151,32 +149,7 @@ const yogesh = {
         <img src="https://img.shields.io/badge/Play_Store-3DDC84?style=for-the-badge&logo=google-play&logoColor=white" />
       </a>
     </td>
-    <td width="50%" valign="top">
-      <h3>🎓 Alfa PTE</h3>
-      <p>AI-powered PTE exam prep — mock tests, smart feedback, personalized study plans, and highly accurate scoring.</p>
-      <p>
-        <img src="https://img.shields.io/badge/React_Native-20232A?style=flat&logo=react&logoColor=61DAFB" />
-        <img src="https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white" />
-        <img src="https://img.shields.io/badge/Kotlin-A97BFF?style=flat&logo=kotlin&logoColor=white" />
-      </p>
-      <a href="https://play.google.com/store/apps/details?id=com.bitnet.alfapte&hl=en_IN">
-        <img src="https://img.shields.io/badge/Play_Store-3DDC84?style=for-the-badge&logo=google-play&logoColor=white" />
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>⚔️ Battle Beast</h3>
-      <p>Student subscription management app — enrollment tracking, billing cycles, real-time sync, and analytics.</p>
-      <p>
-        <img src="https://img.shields.io/badge/React_Native-20232A?style=flat&logo=react&logoColor=61DAFB" />
-        <img src="https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white" />
-      </p>
-      <a href="https://play.google.com/store/apps/details?id=com.battlebeast&hl=en_IN">
-        <img src="https://img.shields.io/badge/Play_Store-3DDC84?style=for-the-badge&logo=google-play&logoColor=white" />
-      </a>
-    </td>
-    <td width="50%" valign="top">
+      <td width="50%" valign="top">
       <h3>🌐 Portfolio Website</h3>
       <p>This very portfolio — built with React, GSAP animations, tsParticles, and Tailwind CSS. Cinematic page loader, custom cursor, and scroll-driven interactions.</p>
       <p>
@@ -184,7 +157,7 @@ const yogesh = {
         <img src="https://img.shields.io/badge/GSAP-88CE02?style=flat&logo=greensock&logoColor=black" />
         <img src="https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white" />
       </p>
-      <a href="https://SolankiYogesh.github.io">
+      <a href="https://yogesh.ciertolab.in">
         <img src="https://img.shields.io/badge/Live_Demo-60A5FA?style=for-the-badge&logo=vercel&logoColor=white" />
       </a>
     </td>
@@ -249,7 +222,7 @@ const yogesh = {
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer&animation=twinkling" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=gradient&amp;customColorList=6,11,20&amp;height=100&amp;section=footer&amp;animation=twinkling" width="100%" />
 
 **Open to full-time roles, freelance projects & open-source collaborations.**
 
