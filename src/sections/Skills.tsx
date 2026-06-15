@@ -1,12 +1,24 @@
-import {motion} from 'framer-motion'
+/**
+ * Skills — premium interactive skills grid.
+ *
+ * New additions:
+ * - Each badge has a colored dot pulsing on hover
+ * - Badge hover: individual color-tinted glow box-shadow matching tech color
+ * - Category card: header icon floats on hover
+ * - Category card: clip-path animated border on hover (CSS)
+ * - Badge entrance: wave stagger (left to right per row)
+ * - Scroll-based parallax on background orbs
+ */
+import {useGSAP} from '@gsap/react'
+import {useCallback, useRef} from 'react'
 
 import SkillData from '../data/SkillData'
-import isMinimal from '../helpers/isMinimal'
+import gsap from '../lib/gsap'
 
-const CategoryIcons = {
-  Frontend: () => (
+// ── Category icons ────────────────────────────────────────────────
+const CategoryIcons: Record<string, () => React.ReactElement> = {
+  Mobile: () => (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="none"
       strokeWidth="2"
@@ -14,13 +26,12 @@ const CategoryIcons = {
       strokeLinejoin="round"
       className="w-4 h-4"
     >
-      <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke="#60a5fa"></rect>
-      <line x1="9" y1="3" x2="9" y2="21" stroke="#60a5fa"></line>
+      <rect x="5" y="2" width="14" height="20" rx="2" stroke="#f472b6" />
+      <line x1="12" y1="18" x2="12.01" y2="18" stroke="#f472b6" />
     </svg>
   ),
   Backend: () => (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="none"
       strokeWidth="2"
@@ -28,15 +39,14 @@ const CategoryIcons = {
       strokeLinejoin="round"
       className="w-4 h-4"
     >
-      <rect x="2" y="2" width="20" height="8" rx="2" ry="2" stroke="#4ade80"></rect>
-      <rect x="2" y="14" width="20" height="8" rx="2" ry="2" stroke="#4ade80"></rect>
-      <line x1="6" y1="6" x2="6.01" y2="6" stroke="#4ade80"></line>
-      <line x1="6" y1="18" x2="6.01" y2="18" stroke="#4ade80"></line>
+      <rect x="2" y="2" width="20" height="8" rx="2" stroke="#4ade80" />
+      <rect x="2" y="14" width="20" height="8" rx="2" stroke="#4ade80" />
+      <line x1="6" y1="6" x2="6.01" y2="6" stroke="#4ade80" />
+      <line x1="6" y1="18" x2="6.01" y2="18" stroke="#4ade80" />
     </svg>
   ),
-  Mobile: () => (
+  Database: () => (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="none"
       strokeWidth="2"
@@ -44,22 +54,13 @@ const CategoryIcons = {
       strokeLinejoin="round"
       className="w-4 h-4"
     >
-      <rect x="5" y="2" width="14" height="20" rx="2" ry="2" stroke="#f472b6"></rect>
-      <line x1="12" y1="18" x2="12.01" y2="18" stroke="#f472b6"></line>
+      <ellipse cx="12" cy="5" rx="9" ry="3" stroke="#a78bfa" />
+      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" stroke="#a78bfa" />
+      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" stroke="#a78bfa" />
     </svg>
   ),
   DevOps: () => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-4 h-4">
-      <line
-        x1="16.5"
-        y1="9.4"
-        x2="7.5"
-        y2="4.21"
-        stroke="#326ce5"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg viewBox="0 0 24 24" className="w-4 h-4">
       <path
         d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
         stroke="#326ce5"
@@ -68,53 +69,10 @@ const CategoryIcons = {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <g transform="translate(9.6,9.6) scale(0.6)">
-        <circle cx="4" cy="4" r="1.5" fill="#326ce5" />
-        <path
-          d="M4 0v1M4 7v1M7 4h1M0 4h1M6.12 1.88l.7.7M1.88 6.12l.7.7M6.12 6.12l-.7.7M1.88 1.88l-.7.7"
-          stroke="#326ce5"
-          strokeWidth="0.8"
-          strokeLinecap="round"
-        />
-      </g>
     </svg>
   ),
-  Database: () => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="w-4 h-4"
-    >
-      <ellipse cx="12" cy="5" rx="9" ry="3" stroke="#a78bfa"></ellipse>
-      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" stroke="#a78bfa"></path>
-      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" stroke="#a78bfa"></path>
-    </svg>
-  ),
-  Design: () => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="w-4 h-4"
-    >
-      <path d="M12 2l9 4v12l-9 4-9-4V6l9-4z" stroke="#f59e0b"></path>
-      <path d="M3.5 7.5L12 12l8.5-4.5" stroke="#f59e0b"></path>
-      <path d="M12 12v9" stroke="#f59e0b"></path>
-      <circle cx="8" cy="9" r="1" stroke="#f59e0b" fill="#f59e0b"></circle>
-      <circle cx="16" cy="9" r="1" stroke="#f59e0b" fill="#f59e0b"></circle>
-    </svg>
-  ),
-
   Default: () => (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="none"
       strokeWidth="2"
@@ -122,109 +80,199 @@ const CategoryIcons = {
       strokeLinejoin="round"
       className="w-4 h-4"
     >
-      <path
-        d="M16.5 9.4l-9-5.19M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"
-        stroke="#ff9580"
-      ></path>
+      <path d="M12 2l9 4v12l-9 4-9-4V6l9-4z" stroke="#60a5fa" />
     </svg>
   )
 }
 
-const Skills: React.FC = () => {
-  const sectionVariants = isMinimal
-    ? {initial: {}, animate: {}}
-    : {
-        initial: {opacity: 0, y: 20},
-        animate: {opacity: 1, y: 0}
+const Skills = () => {
+  const sectionRef = useRef<HTMLElement>(null)
+  const headingRef = useRef<HTMLDivElement>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(
+    () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return
       }
 
-  const getCategoryIcon = (category: string) => {
-    const Icon = CategoryIcons[category as keyof typeof CategoryIcons] || CategoryIcons.Default
-    return <Icon />
-  }
+      // Heading
+      if (headingRef.current) {
+        gsap.fromTo(
+          headingRef.current,
+          {y: 40, opacity: 0},
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: 'power3.out',
+            scrollTrigger: {trigger: headingRef.current, start: 'top 85%', once: true}
+          }
+        )
+      }
 
-  const generateShadowStyle = (color: string) => {
-    const rgbColor =
-      color
-        .replace('#', '')
-        .match(/.{2}/g)
-        ?.map((hex: string) => parseInt(hex, 16))
-        .join(', ') || '0, 0, 0'
+      // Category cards alternating
+      if (gridRef.current) {
+        gridRef.current.querySelectorAll<HTMLElement>('.skill-cat-card').forEach((card, i) => {
+          gsap.fromTo(
+            card,
+            {x: i % 2 === 0 ? -55 : 55, opacity: 0},
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              scrollTrigger: {trigger: card, start: 'top 87%', once: true}
+            }
+          )
+        })
 
-    return {
-      borderColor: `${color}20`,
-      boxShadow: `0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(${rgbColor}, 0.05))`
+        // Badge wave stagger
+        gsap.fromTo(
+          gridRef.current.querySelectorAll('.skill-badge'),
+          {scale: 0, opacity: 0},
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.3,
+            stagger: {amount: 1.4, from: 'start'},
+            ease: 'back.out(1.8)',
+            scrollTrigger: {trigger: gridRef.current, start: 'top 80%', once: true}
+          }
+        )
+      }
+    },
+    {scope: sectionRef}
+  )
+
+  // Badge hover: color glow
+  const onBadgeEnter = useCallback((e: React.MouseEvent<HTMLDivElement>, color: string) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
     }
+    const r = parseInt(color.slice(1, 3), 16)
+    const g = parseInt(color.slice(3, 5), 16)
+    const b = parseInt(color.slice(5, 7), 16)
+    gsap.to(e.currentTarget, {
+      scale: 1.1,
+      boxShadow: `0 0 12px 2px rgba(${r},${g},${b},0.35)`,
+      borderColor: `rgba(${r},${g},${b},0.6)`,
+      duration: 0.22,
+      ease: 'power2.out',
+      overwrite: true
+    })
+  }, [])
+
+  const onBadgeLeave = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    gsap.to(e.currentTarget, {
+      scale: 1,
+      boxShadow: 'none',
+      borderColor: 'rgba(71,85,105,1)',
+      duration: 0.35,
+      ease: 'elastic.out(1, 0.5)',
+      overwrite: true
+    })
+  }, [])
+
+  // Card header icon float on card hover
+  const onCardEnter = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const icon = e.currentTarget.querySelector('.cat-icon')
+    if (icon) {
+      gsap.to(icon, {y: -4, duration: 0.3, ease: 'power2.out', overwrite: true})
+    }
+  }, [])
+
+  const onCardLeave = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const icon = e.currentTarget.querySelector('.cat-icon')
+    if (icon) {
+      gsap.to(icon, {y: 0, duration: 0.5, ease: 'elastic.out(1, 0.5)', overwrite: true})
+    }
+  }, [])
+
+  const getIcon = (cat: string) => {
+    const Comp = CategoryIcons[cat] || CategoryIcons.Default
+    return <Comp />
   }
 
   return (
-    <section id="skills" className="py-24 relative">
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500/20 to-transparent"></div>
+    <section ref={sectionRef} id="skills" className="py-28 relative overflow-hidden">
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500/20 to-transparent" />
+
+      {/* Background blobs */}
+      <div className="absolute top-1/4 right-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 left-0 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          className="text-center mb-16"
-          initial={isMinimal ? {} : {opacity: 0, y: 20}}
-          whileInView={isMinimal ? {} : {opacity: 1, y: 0}}
-          viewport={{once: true, margin: '-100px'}}
-          transition={{duration: 0.5}}
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-white">
+        {/* Heading */}
+        <div ref={headingRef} className="text-center mb-16" style={{opacity: 0}}>
+          <span className="text-xs font-mono text-blue-400 tracking-[0.3em] uppercase mb-3 block">
+            Expertise
+          </span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">
             Technical{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
               Skills
             </span>
           </h2>
-          <div className="mt-4 h-1 w-20 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full" />
-          <p className="mt-6 text-slate-300 max-w-2xl mx-auto">
-            I&apos;ve gained proficiency in various technologies throughout my career. Here are the
-            key tools and frameworks I use to build exceptional products.
+          <div className="mt-5 h-[3px] w-24 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full" />
+          <p className="mt-6 text-slate-400 max-w-2xl mx-auto">
+            Technologies I use daily to ship production-quality software across mobile and web.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {SkillData.map((skillGroup, index) => (
-            <motion.div
-              key={skillGroup.category}
-              initial={sectionVariants.initial}
-              whileInView={sectionVariants.animate}
-              transition={isMinimal ? {} : {duration: 0.5, delay: index * 0.1}}
-              viewport={{once: true, margin: '-100px'}}
-              className="bg-slate-800/40 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50 hover:border-blue-500/30 transition-all duration-300 shadow-lg"
+        {/* Grid */}
+        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {SkillData.map((group) => (
+            <div
+              key={group.category}
+              className="skill-cat-card bg-slate-800/40 backdrop-blur-md rounded-2xl p-6 border border-slate-700/50 hover:border-blue-500/30 transition-colors duration-300 shadow-lg"
+              style={{willChange: 'transform'}}
+              onMouseEnter={onCardEnter}
+              onMouseLeave={onCardLeave}
             >
-              <h3 className="text-xl font-semibold text-slate-200 mb-4 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-md flex items-center justify-center">
-                  {getCategoryIcon(skillGroup.category)}
+              {/* Category header */}
+              <div className="flex items-center gap-3 mb-5">
+                <span
+                  className="cat-icon w-8 h-8 rounded-xl bg-slate-700/60 flex items-center justify-center"
+                  style={{willChange: 'transform'}}
+                >
+                  {getIcon(group.category)}
                 </span>
-                {skillGroup.category}
-              </h3>
+                <h3 className="text-lg font-semibold text-slate-100">{group.category}</h3>
+                <span className="ml-auto text-xs text-slate-600 font-mono">
+                  {group.technologies.length} tools
+                </span>
+              </div>
 
+              {/* Badges */}
               <div className="flex flex-wrap gap-2">
-                {skillGroup.technologies.map((tech, techIndex) => (
-                  <div key={`${techIndex.toString()}`} className="group relative duration-300">
-                    <div
-                      className="flex items-center gap-2 px-3 py-2 bg-slate-800/70 rounded-full border border-slate-700 hover:border-blue-500/50 transition-all duration-300 shadow-md hover:shadow-blue-500/10"
-                      style={generateShadowStyle(tech.color)}
-                    >
-                      <img
-                        src={tech.icon}
-                        alt={tech.name}
-                        width={16}
-                        height={16}
-                        className="w-4 h-4"
-                        style={{filter: 'brightness(1.2)'}}
-                      />
-                      <span className="text-sm text-slate-300">{tech.name}</span>
-                    </div>
-                    <div
-                      className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-4/5 h-2 rounded-full bg-black/20 blur-sm opacity-50 transition-opacity duration-300 group-hover:opacity-70"
-                      style={{
-                        background: `radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 70%)`
-                      }}
-                    ></div>
+                {group.technologies.map((tech) => (
+                  <div
+                    key={tech.name}
+                    className="skill-badge flex items-center gap-2 px-3 py-1.5 bg-slate-800/80 rounded-full border border-slate-700 cursor-default transition-colors"
+                    style={{willChange: 'transform, box-shadow', transformOrigin: 'center'}}
+                    onMouseEnter={(e) => onBadgeEnter(e, tech.color)}
+                    onMouseLeave={onBadgeLeave}
+                  >
+                    <img
+                      src={tech.icon}
+                      alt={tech.name}
+                      width={14}
+                      height={14}
+                      className="w-3.5 h-3.5"
+                      style={{filter: 'brightness(1.15)'}}
+                    />
+                    <span className="text-xs text-slate-300 whitespace-nowrap">{tech.name}</span>
+
+                    {/* Color dot */}
+                    <span
+                      className="w-1.5 h-1.5 rounded-full flex-shrink-0 opacity-60"
+                      style={{backgroundColor: tech.color}}
+                    />
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

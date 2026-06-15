@@ -1,5 +1,7 @@
 import Button from './Button'
+import CustomCursor from './CustomCursor'
 import Logo from './Logo'
-import ThreeDModel from './ThreeDModel'
+import PageLoader from './PageLoader'
+import ScrollProgress from './ScrollProgress'
 
-export {Button, Logo, ThreeDModel}
+export {Button, CustomCursor, Logo, PageLoader, ScrollProgress}

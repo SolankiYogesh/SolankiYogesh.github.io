@@ -1,3 +1,5 @@
+// Register GSAP plugins before anything else renders
+import './lib/gsap'
 import './index.css'
 
 import {StrictMode} from 'react'

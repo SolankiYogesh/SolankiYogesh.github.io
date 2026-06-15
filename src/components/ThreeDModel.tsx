@@ -1,4 +1,4 @@
-import React, {memo, useEffect, useMemo, useState} from 'react'
+import {memo, useEffect, useMemo, useState} from 'react'
 import type {SimpleIcon} from 'react-icon-cloud'
 import {Cloud, fetchSimpleIcons, renderSimpleIcon} from 'react-icon-cloud'
 
