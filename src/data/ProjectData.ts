@@ -83,6 +83,46 @@ Scores are displayed on a dynamic leaderboard for real-time competition!`,
   //   bgColor: '#fff'
   // },
   {
+    id: 10,
+    title: 'BrainShield',
+    description: `A digital-wellbeing app that blocks Instagram Reels, YouTube Shorts, TikTok and adult content in real time — across every app. Combines on-device accessibility detection with a local VPN DNS engine, so nothing ever leaves the phone.`,
+    tags: ['React Native', 'TypeScript', 'Kotlin', 'Accessibility', 'VPN'],
+    liveLink: 'https://play.google.com/store/apps/details?id=com.ciertolab.focusguard',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/brainshield.png', import.meta.url).href,
+    bgColor: '#15131a'
+  },
+  {
+    id: 11,
+    title: 'KBC - Kab Banega Carorepati',
+    description: `An Indian general-knowledge quiz game inspired by the iconic hot-seat format — answer 15 questions and climb the prize ladder to become an in-game Crorepati. Covers Indian history, geography, science, current affairs, sports and more.`,
+    tags: ['React Native', 'TypeScript', 'Android', 'Game'],
+    liveLink: 'https://play.google.com/store/apps/details?id=com.appattitude.kbc.game',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/kbc.png', import.meta.url).href,
+    bgColor: '#0d1a5c'
+  },
+  {
+    id: 12,
+    title: 'VeloDrop',
+    description: `A status saver and multi-platform video downloader with a high-speed multi-threaded engine. Save WhatsApp statuses before they disappear, download clips in HD/4K by pasting a link, and watch everything offline in the built-in media player.`,
+    tags: ['React Native', 'TypeScript', 'Kotlin', 'Android'],
+    liveLink: 'https://play.google.com/store/apps/details?id=com.appattitude.velodroploader',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/velodrop.png', import.meta.url).href,
+    bgColor: '#242030'
+  },
+  {
+    id: 13,
+    title: 'Share App',
+    description: `The easiest way to share installed apps with friends and family — send APK files directly, back apps up to the SD card, transfer them between phones, and manage, launch or reinstall apps from one lightweight utility.`,
+    tags: ['React Native', 'TypeScript', 'Android', 'Utility'],
+    liveLink: 'https://play.google.com/store/apps/details?id=com.appattitude.shareapp',
+    type: 'Frontend',
+    thumbnail: new URL('../assets/shareapp.png', import.meta.url).href,
+    bgColor: '#0a0a0a'
+  },
+  {
     id: 9,
     title: 'Battle Beast',
     description: `Developed a comprehensive React Native mobile application for managing student subscriptions, tracking enrollment status, and handling billing cycles with advanced filtering, real-time data synchronization, and subscription analytics using modern TypeScript architecture.`,

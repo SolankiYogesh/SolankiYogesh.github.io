@@ -1,109 +1,102 @@
-import {Menu, X} from 'lucide-react'
-import {useCallback, useEffect, useState} from 'react'
+import Lenis from 'lenis'
+import {useCallback, useEffect, useRef, useState} from 'react'
 
-import CustomCursor from './components/CustomCursor'
-import PageLoader from './components/PageLoader'
-import ScrollProgress from './components/ScrollProgress'
-import {AboutMe, ConnectMe, Footer, Header, HomePage, Packages, Projects, Skills} from './sections'
-import MobileNavBar from './sections/MobileHeader'
+import Cursor from './components/Cursor'
+import Nav from './components/Nav'
+import Preloader from './components/Preloader'
+import {prefersReducedMotion} from './helpers/motion'
+import gsap, {ScrollTrigger} from './lib/gsap'
+import About from './sections/About'
+import Contact from './sections/Contact'
+import Footer from './sections/Footer'
+import Hero from './sections/Hero'
+import Packages from './sections/Packages'
+import Projects from './sections/Projects'
+import Skills from './sections/Skills'
 
 const App = () => {
+  const [ready, setReady] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [mounted, setMounted] = useState(false)
-  /** True once the PageLoader finishes its reveal animation */
-  const [pageReady, setPageReady] = useState(false)
+  const lenisRef = useRef<Lenis | null>(null)
+  const progressRef = useRef<HTMLDivElement>(null)
 
+  // Lenis smooth scroll, driven by the GSAP ticker so ScrollTrigger stays in sync
   useEffect(() => {
-    setMounted(true)
+    if (prefersReducedMotion()) {
+      return
+    }
+    const lenis = new Lenis({autoRaf: false, lerp: 0.11})
+    lenisRef.current = lenis
+    lenis.on('scroll', ScrollTrigger.update)
 
-    const handleScroll = () => {
-      const sections = document.querySelectorAll('section')
-      let currentSection = 'home'
-      sections.forEach((section) => {
-        const sectionTop = section.getBoundingClientRect().top + window.scrollY
-        if (window.scrollY >= sectionTop - 200) {
-          currentSection = section.id
+    const tick = (time: number) => lenis.raf(time * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+
+    return () => {
+      gsap.ticker.remove(tick)
+      lenis.destroy()
+      lenisRef.current = null
+    }
+  }, [])
+
+  // Scroll progress bar + active section tracking
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
+      }
+      let current = 'home'
+      document.querySelectorAll('main section[id]').forEach((section) => {
+        if (window.scrollY >= (section as HTMLElement).offsetTop - window.innerHeight * 0.4) {
+          current = section.id
         }
       })
-      setActiveSection(currentSection)
+      setActiveSection(current)
     }
-
-    window.addEventListener('scroll', handleScroll, {passive: true})
-    return () => window.removeEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', onScroll, {passive: true})
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const scrollToSection = useCallback((sectionId: string) => {
-    setActiveSection(sectionId)
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({behavior: 'smooth', block: 'start'})
+  const navigate = useCallback((id: string) => {
+    const el = document.getElementById(id)
+    if (!el) {
+      return
+    }
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(el, {offset: id === 'home' ? 0 : -60, duration: 1.4})
+    } else {
+      el.scrollIntoView({behavior: 'smooth'})
     }
   }, [])
-
-  const handleSectionNav = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
-      e.preventDefault()
-      scrollToSection(sectionId)
-      setMenuOpen(false)
-    },
-    [scrollToSection]
-  )
-
-  const handleLoaderComplete = useCallback(() => {
-    setPageReady(true)
-  }, [])
-
-  if (!mounted) {
-    return null
-  }
 
   return (
-    <>
-      {/* Custom cursor (desktop only, self-disables on touch) */}
-      <CustomCursor />
+    <div className="grain bg-bg text-ink">
+      <Cursor />
+      <Preloader onComplete={() => setReady(true)} />
 
-      {/* Page loader — sits above everything, self-reveals */}
-      <PageLoader onComplete={handleLoaderComplete} />
-
-      {/* Scroll progress bar */}
-      <ScrollProgress />
-
+      {/* Scroll progress */}
       <div
-        className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 min-h-screen text-gray-200"
-        style={{
-          /* Hide native cursor on desktop when custom cursor is active */
-          cursor: 'none'
-        }}
-      >
-        {/* Mobile menu toggle */}
-        <div className="fixed top-3.5 right-6 z-50 lg:hidden">
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? 'Close Menu' : 'Open Menu'}
-            className="p-2 bg-gray-800/80 backdrop-blur-sm rounded-full text-gray-100 shadow-lg border border-gray-700/50"
-            style={{cursor: 'none'}}
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
+        ref={progressRef}
+        className="fixed top-0 inset-x-0 z-[80] h-0.5 origin-left bg-accent"
+        style={{transform: 'scaleX(0)'}}
+      />
 
-        <Header onSectionNav={handleSectionNav} activeSection={activeSection} ready={pageReady} />
+      <Nav activeSection={activeSection} onNavigate={navigate} ready={ready} />
 
-        <MobileNavBar menuOpen={menuOpen} activeSection={activeSection} setMenuOpen={setMenuOpen} />
+      <main>
+        <Hero ready={ready} onNavigate={navigate} />
+        <About />
+        <Projects />
+        <Packages />
+        <Skills />
+        <Contact />
+      </main>
 
-        <main>
-          <HomePage onConnectClick={(e) => handleSectionNav(e, 'connect')} ready={pageReady} />
-          <AboutMe />
-          <Projects />
-          <Packages />
-          <Skills />
-          <ConnectMe />
-        </main>
-
-        <Footer />
-      </div>
-    </>
+      <Footer onNavigate={navigate} />
+    </div>
   )
 }
 

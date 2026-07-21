@@ -1,383 +1,192 @@
 /**
- * Projects — interactive project showcase.
- *
- * New additions:
- * - Animated section counter (01, 02 …) on each card
- * - Image: masked reveal with clip-path on scroll
- * - Hover: full-card gradient overlay slides up from bottom
- * - Tag pop-in stagger on card hover
- * - 3D tilt with refraction highlight (moving inner glow)
- * - "VIEW PROJECT" cursor label via data-cursor-text
- * - Animated underline on project title hover
+ * Projects — sticky stacked deck. Each card pins near the top and scales
+ * away as the next one slides over it. The showcase panel presents the app
+ * icon on a branded tile with a glow pulled from the app's brand color,
+ * a giant watermark index, and a 3D cursor tilt on desktop.
  */
 import {useGSAP} from '@gsap/react'
-import {Download, ExternalLink, Github, Globe, Play} from 'lucide-react'
+import {ArrowUpRight, Play, Smartphone} from 'lucide-react'
 import {useCallback, useRef} from 'react'
 
-import {Button} from '../components'
-import AnimatedSection from '../components/AnimatedSection'
+import SectionHeading from '../components/SectionHeading'
 import ProjectData from '../data/ProjectData'
+import {isTouchDevice, prefersReducedMotion} from '../helpers/motion'
 import gsap from '../lib/gsap'
 
 const Projects = () => {
   const sectionRef = useRef<HTMLElement>(null)
-  const headingRef = useRef<HTMLDivElement>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
-
-  const spotlightRefs = useRef<Map<number, HTMLDivElement>>(new Map())
-  const imageRefs = useRef<Map<number, HTMLImageElement>>(new Map())
-  const overlayRefs = useRef<Map<number, HTMLDivElement>>(new Map())
-  const tagsRefs = useRef<Map<number, HTMLDivElement>>(new Map())
 
   useGSAP(
     () => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (prefersReducedMotion() || !sectionRef.current) {
         return
       }
-
-      if (headingRef.current) {
-        gsap.fromTo(
-          headingRef.current,
-          {y: 50, opacity: 0},
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: {trigger: headingRef.current, start: 'top 85%', once: true}
+      const cards = gsap.utils.toArray<HTMLElement>('.proj-card')
+      cards.forEach((card, i) => {
+        if (i === cards.length - 1) {
+          return
+        }
+        // As the next card slides over, tuck this one up and away: it shrinks
+        // from its top edge and drifts up slightly. No dimming — depth comes
+        // from the scale change and the shadow the incoming card casts.
+        gsap.to(card, {
+          scale: 0.94,
+          y: -30,
+          transformOrigin: 'center top',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: cards[i + 1],
+            start: 'top 85%',
+            end: 'top 18%',
+            scrub: 0.4
           }
-        )
-      }
-
-      if (gridRef.current) {
-        gsap.fromTo(
-          gridRef.current.querySelectorAll('.project-card'),
-          {y: 70, opacity: 0},
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            stagger: {amount: 0.55, from: 'start'},
-            ease: 'power3.out',
-            scrollTrigger: {trigger: gridRef.current, start: 'top 80%', once: true}
-          }
-        )
-      }
+        })
+      })
     },
     {scope: sectionRef}
   )
 
-  const onCardMove = useCallback((e: React.MouseEvent<HTMLDivElement>, id: number) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const onTilt = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (isTouchDevice() || prefersReducedMotion()) {
       return
     }
-    const card = e.currentTarget
-    const rect = card.getBoundingClientRect()
-    const cx = rect.width / 2,
-      cy = rect.height / 2
-    const mx = e.clientX - rect.left,
-      my = e.clientY - rect.top
-    const rx = ((my - cy) / cy) * 9
-    const ry = -((mx - cx) / cx) * 9
-
-    gsap.to(card, {
-      rotateX: rx,
-      rotateY: ry,
-      duration: 0.3,
+    const el = e.currentTarget.querySelector('.proj-tilt')
+    if (!el) {
+      return
+    }
+    const rect = e.currentTarget.getBoundingClientRect()
+    const nx = (e.clientX - rect.left) / rect.width - 0.5
+    const ny = (e.clientY - rect.top) / rect.height - 0.5
+    gsap.to(el, {
+      rotateY: nx * 22,
+      rotateX: -ny * 18,
+      transformPerspective: 700,
+      duration: 0.5,
       ease: 'power2.out',
-      overwrite: true,
-      transformPerspective: 900
+      overwrite: 'auto'
     })
-
-    const spotlight = spotlightRefs.current.get(id)
-    if (spotlight) {
-      gsap.to(spotlight, {
-        x: mx - 150,
-        y: my - 150,
-        opacity: 1,
-        duration: 0.3,
-        ease: 'power2.out',
-        overwrite: true
-      })
-    }
-
-    const img = imageRefs.current.get(id)
-    if (img) {
-      gsap.to(img, {scale: 1.07, duration: 0.4, ease: 'power2.out', overwrite: true})
-    }
   }, [])
 
-  const onCardEnter = useCallback((_: React.MouseEvent<HTMLDivElement>, id: number) => {
-    const overlay = overlayRefs.current.get(id)
-    if (overlay) {
-      gsap.to(overlay, {y: '0%', duration: 0.4, ease: 'power3.out', overwrite: true})
+  const onTiltReset = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const el = e.currentTarget.querySelector('.proj-tilt')
+    if (!el) {
+      return
     }
-    // Tags pop
-    const tagsEl = tagsRefs.current.get(id)
-    if (tagsEl) {
-      const tags = tagsEl.querySelectorAll('span')
-      gsap.fromTo(
-        tags,
-        {scale: 0.7, opacity: 0},
-        {scale: 1, opacity: 1, duration: 0.3, stagger: 0.04, ease: 'back.out(2)', overwrite: true}
-      )
-    }
-  }, [])
-
-  const onCardLeave = useCallback((e: React.MouseEvent<HTMLDivElement>, id: number) => {
-    gsap.to(e.currentTarget, {
+    gsap.to(el, {
       rotateX: 0,
       rotateY: 0,
-      duration: 0.7,
+      duration: 0.9,
       ease: 'elastic.out(1, 0.4)',
-      overwrite: true
+      overwrite: 'auto'
     })
-
-    const spotlight = spotlightRefs.current.get(id)
-    if (spotlight) {
-      gsap.to(spotlight, {opacity: 0, duration: 0.3, overwrite: true})
-    }
-
-    const img = imageRefs.current.get(id)
-    if (img) {
-      gsap.to(img, {scale: 1, duration: 0.4, ease: 'power2.out', overwrite: true})
-    }
-
-    const overlay = overlayRefs.current.get(id)
-    if (overlay) {
-      gsap.to(overlay, {y: '100%', duration: 0.35, ease: 'power3.in', overwrite: true})
-    }
   }, [])
 
-  const getTagColor = (tag: string) => {
-    const map: Record<string, string> = {
-      'React Native': 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
-      'React JS': 'bg-sky-500/20 text-sky-300 border-sky-500/30',
-      'Vite JS': 'bg-purple-500/20 text-purple-300 border-purple-500/30',
-      TypeScript: 'bg-blue-600/20 text-blue-300 border-blue-600/30',
-      Kotlin: 'bg-orange-500/20 text-orange-300 border-orange-500/30',
-      'Graph QL': 'bg-pink-500/20 text-pink-300 border-pink-500/30'
-    }
-    return map[tag] || 'bg-slate-600/20 text-slate-300 border-slate-600/30'
-  }
-
-  const getBtn = (liveLink: string) => {
-    if (!liveLink) {
-      return null
-    }
-    if (liveLink.includes('play.google.com')) {
-      return {
-        label: 'Play Store',
-        icon: <Play size={13} />,
-        bg: 'bg-green-500/20',
-        border: 'border-green-500/40'
-      }
-    }
-    if (liveLink.includes('apps.apple.com')) {
-      return {
-        label: 'App Store',
-        icon: <Download size={13} />,
-        bg: 'bg-blue-500/20',
-        border: 'border-blue-500/40'
-      }
-    }
-    if (liveLink.includes('github.com')) {
-      return {
-        label: 'GitHub',
-        icon: <Github size={13} />,
-        bg: 'bg-gray-500/20',
-        border: 'border-gray-500/40'
-      }
-    }
-    return {
-      label: 'Live Demo',
-      icon: <Globe size={13} />,
-      bg: 'bg-purple-500/20',
-      border: 'border-purple-500/40'
-    }
-  }
-
   return (
-    <section ref={sectionRef} id="projects" className="py-28 relative overflow-hidden">
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent" />
-      <div className="absolute -right-20 top-1/4 w-96 h-96 bg-blue-500/8 rounded-full blur-3xl" />
-      <div className="absolute -left-20 bottom-1/4 w-96 h-96 bg-purple-500/8 rounded-full blur-3xl" />
+    <section ref={sectionRef} id="projects" className="relative py-28 md:py-40">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <SectionHeading index="02" eyebrow="Selected Work" title="Featured Projects" strokeWord={1} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Header */}
-        <div ref={headingRef} className="text-center mb-14" style={{opacity: 0}}>
-          <span className="text-xs font-mono text-blue-400 tracking-[0.3em] uppercase mb-3 block">
-            Portfolio
-          </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white">
-            Featured{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
-              Projects
-            </span>
-          </h2>
-          <div className="mt-5 h-[3px] w-24 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full" />
-          <p className="mt-7 text-slate-400 text-lg max-w-2xl mx-auto">
-            Apps shipped to production, used by real people every day.
-          </p>
-        </div>
-
-        {/* Grid */}
-        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
-          {ProjectData.map((project, i) => {
-            const btn = getBtn(project.liveLink)
-            return (
-              <div
-                key={project.id}
-                className="project-card group"
-                style={{transformStyle: 'preserve-3d', willChange: 'transform'}}
-                onMouseMove={(e) => onCardMove(e, project.id)}
-                onMouseEnter={(e) => onCardEnter(e, project.id)}
-                onMouseLeave={(e) => onCardLeave(e, project.id)}
-                data-cursor-text="VIEW"
-              >
-                <div className="relative bg-slate-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-700/40 hover:border-blue-500/40 transition-colors duration-500 h-full flex flex-col">
-                  {/* Number badge */}
-                  <div className="absolute top-4 left-4 z-20 font-mono text-xs text-slate-600 font-bold tracking-widest">
-                    {String(i + 1).padStart(2, '0')}
-                  </div>
-
-                  {/* Per-card spotlight */}
+        <div className="flex flex-col gap-10 md:gap-16">
+          {ProjectData.map((project, i) => (
+            <div
+              key={project.id}
+              className="proj-card md:sticky md:top-24 will-change-transform"
+              style={{zIndex: i + 1}}
+            >
+              <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_-24px_60px_-12px_rgba(0,0,0,0.65)] md:grid-cols-5">
+                {/* Showcase panel */}
+                <div
+                  className="relative flex min-h-72 items-center justify-center overflow-hidden border-b border-line p-10 md:col-span-2 md:min-h-[26rem] md:border-r md:border-b-0"
+                  onMouseMove={onTilt}
+                  onMouseLeave={onTiltReset}
+                >
+                  {/* Brand glow + dot grid backdrop */}
                   <div
-                    ref={(el) => {
-                      if (el) {
-                        spotlightRefs.current.set(project.id, el)
-                      }
-                    }}
-                    className="absolute pointer-events-none z-10"
+                    className="pointer-events-none absolute inset-0"
                     style={{
-                      width: 300,
-                      height: 300,
-                      borderRadius: '50%',
-                      background:
-                        'radial-gradient(circle, rgba(96,165,250,0.08) 0%, transparent 70%)',
-                      opacity: 0,
-                      willChange: 'transform, opacity'
+                      background: `radial-gradient(circle at 50% 45%, ${project.bgColor}33 0%, transparent 65%)`
                     }}
-                    aria-hidden="true"
                   />
+                  <div
+                    className="pointer-events-none absolute inset-0 opacity-[0.12]"
+                    style={{
+                      backgroundImage:
+                        'radial-gradient(circle, rgba(148,163,184,0.9) 1px, transparent 1px)',
+                      backgroundSize: '22px 22px'
+                    }}
+                  />
+                  {/* Watermark index */}
+                  <span
+                    className="text-stroke pointer-events-none absolute -bottom-8 -left-2 text-[11rem] leading-none font-bold opacity-25 select-none md:text-[13rem]"
+                    aria-hidden="true"
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
 
-                  {/* Image */}
-                  <div className="relative overflow-hidden aspect-video">
-                    <img
-                      ref={(el) => {
-                        if (el) {
-                          imageRefs.current.set(project.id, el)
-                        }
-                      }}
-                      src={project.thumbnail}
-                      alt={project.title}
-                      style={{backgroundColor: project.bgColor, willChange: 'transform'}}
-                      className="object-contain w-full h-full"
+                  {/* App icon tile */}
+                  <div className="proj-tilt animate-float-y relative will-change-transform">
+                    <div
+                      className="pointer-events-none absolute -inset-6 rounded-[3rem] opacity-50 blur-2xl"
+                      style={{background: project.bgColor}}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent" />
-
-                    {/* Slide-up overlay */}
                     <div
-                      ref={(el) => {
-                        if (el) {
-                          overlayRefs.current.set(project.id, el)
-                        }
-                      }}
-                      className="absolute inset-0 flex items-center justify-center"
-                      style={{
-                        background:
-                          'linear-gradient(to top, rgba(15,23,42,0.95) 0%, rgba(15,23,42,0.7) 100%)',
-                        transform: 'translateY(100%)',
-                        willChange: 'transform'
-                      }}
+                      className="relative flex size-36 items-center justify-center overflow-hidden rounded-[2.2rem] p-4 shadow-2xl ring-1 ring-white/15 md:size-44"
+                      style={{background: project.bgColor}}
                     >
-                      <span className="text-xs font-mono text-blue-400 tracking-[0.3em] uppercase border border-blue-400/40 px-4 py-2 rounded-full">
-                        View Project
-                      </span>
+                      <img
+                        src={project.thumbnail}
+                        alt={`${project.title} app icon`}
+                        loading="lazy"
+                        className="max-h-full max-w-full object-contain"
+                      />
                     </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-5 flex flex-col flex-grow">
-                    <div className="flex items-start justify-between mb-2">
-                      <h3 className="text-lg font-bold text-white leading-tight group-hover:text-blue-300 transition-colors duration-300">
-                        {project.title}
-                      </h3>
-                      {project.type && (
-                        <span className="px-2 py-0.5 bg-blue-500/15 text-blue-300 border border-blue-500/25 rounded-full text-[10px] font-medium ml-2 flex-shrink-0">
-                          {project.type}
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="text-slate-400 text-sm leading-relaxed mb-4 flex-grow">
-                      {project.description}
-                    </p>
-
-                    {/* Tags */}
-                    <div
-                      ref={(el) => {
-                        if (el) {
-                          tagsRefs.current.set(project.id, el)
-                        }
-                      }}
-                      className="flex flex-wrap gap-1.5 mb-4"
-                    >
-                      {project.tags.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className={`px-2 py-0.5 text-[11px] rounded-full border ${getTagColor(tag)}`}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                      {project.tags.length > 3 && (
-                        <span className="px-2 py-0.5 text-[11px] text-slate-500 bg-slate-800 rounded-full border border-slate-700">
-                          +{project.tags.length - 3}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Actions */}
-                    <div className="flex items-center justify-between pt-3 border-t border-slate-700/40">
-                      {btn && project.liveLink ? (
-                        <a
-                          href={project.liveLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-white text-xs font-medium transition-all duration-300 hover:shadow-md ${btn.bg} ${btn.border}`}
-                        >
-                          {btn.icon}
-                          {btn.label}
-                          <ExternalLink size={10} className="opacity-50" />
-                        </a>
-                      ) : (
-                        <span />
-                      )}
-                      <span className="text-slate-600 text-xs font-mono">
-                        {project.tags.length} tech
-                      </span>
+                    <div className="absolute -right-3 -bottom-3 flex size-10 items-center justify-center rounded-full border border-line bg-bg text-accent shadow-lg">
+                      <Smartphone size={16} />
                     </div>
                   </div>
                 </div>
-              </div>
-            )
-          })}
-        </div>
 
-        {/* CTA */}
-        <AnimatedSection direction="up" delay={200} className="mt-16 text-center">
-          <Button
-            href="https://github.com/SolankiYogesh"
-            label="Explore More on GitHub"
-            icon={<Github size={16} />}
-            variant="secondary"
-            target="_blank"
-            rel="noopener noreferrer"
-            iconType="default"
-            className="inline-flex"
-          />
-        </AnimatedSection>
+                {/* Info */}
+                <div className="flex flex-col justify-center p-7 md:col-span-3 md:p-12">
+                  <div className="mb-3 flex items-center gap-3 font-mono text-xs tracking-[0.3em] text-accent">
+                    {String(i + 1).padStart(2, '0')}
+                    <span className="h-px w-8 bg-accent/40" />
+                    {project.type.toUpperCase()} · MOBILE APP
+                  </div>
+                  <h3 className="mb-4 text-3xl font-bold tracking-tight text-ink md:text-4xl">
+                    {project.title}
+                  </h3>
+                  <p className="mb-6 text-sm leading-relaxed text-muted md:text-base">
+                    {project.description}
+                  </p>
+                  <div className="mb-8 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-line bg-bg px-3.5 py-1.5 font-mono text-[11px] text-muted transition-colors duration-300 hover:border-accent/50 hover:text-accent"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex w-fit items-center gap-2.5 rounded-full border border-accent/40 px-6 py-3 text-sm font-semibold text-accent transition-colors duration-300 hover:bg-accent hover:text-bg"
+                  >
+                    <Play size={15} className="fill-current" />
+                    Get it on Google Play
+                    <ArrowUpRight
+                      size={16}
+                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )
