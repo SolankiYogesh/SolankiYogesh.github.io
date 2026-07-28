@@ -94,12 +94,16 @@ const yogesh = {
 
 | Package | Description | Install |
 |---------|-------------|---------|
-| [**rn-video-cache**](https://www.npmjs.com/package/rn-video-cache) | 🚀 Turbo-powered video caching — seamless online playback with offline support | `npm i rn-video-cache` |
+| [**react-native-video-cache-turbo**](https://www.npmjs.com/package/react-native-video-cache-turbo) | 🚀 Turbo-powered video caching — seamless online playback with offline support | `npm i react-native-video-cache-turbo` |
 | [**rn-camera-roll-fetcher-ios**](https://www.npmjs.com/package/rn-camera-roll-fetcher-ios) | 📷 Converts iOS `ph://` asset URIs into usable `file://` paths via TurboModule | `npm i rn-camera-roll-fetcher-ios` |
-| [**rn-turbo-location-enabler**](https://www.npmjs.com/package/rn-turbo-location-enabler) | 📍 Check & manage device location services with a single call | `npm i rn-turbo-location-enabler` |
-| [**react-native-real-path**](https://www.npmjs.com/package/react-native-real-path) | 🗂️ Resolve real file paths from Android `content://` URIs | `npm i react-native-real-path` |
+| [**rn-nitro-location-enabler**](https://www.npmjs.com/package/rn-nitro-location-enabler) | 📍 Check & manage device location services with a single call | `npm i rn-nitro-location-enabler` |
+| [**react-native-actual-path**](https://www.npmjs.com/package/react-native-actual-path) | 🗂️ Resolve real file paths from Android `content://` URIs | `npm i react-native-actual-path` |
 | [**rn-ripple-button**](https://www.npmjs.com/package/rn-ripple-button) | ✨ Material-style ripple button effect component | `npm i rn-ripple-button` |
 | [**rn-date-format**](https://www.npmjs.com/package/rn-date-format) | 🕐 Get device 12h/24h time format preference natively | `npm i rn-date-format` |
+| [**react-native-nitro-share-intent**](https://www.npmjs.com/package/react-native-nitro-share-intent) | 📤 Handle native share intents — text, URLs and multi-file shares from other apps | `npm i react-native-nitro-share-intent` |
+| [**react-native-nitro-media-metadata**](https://www.npmjs.com/package/react-native-nitro-media-metadata) | 🎞️ Read metadata from any image, video or audio file — Expo compatible | `npm i react-native-nitro-media-metadata` |
+| [**react-native-nitro-image-colors**](https://www.npmjs.com/package/react-native-nitro-image-colors) | 🎨 Extract prominent colors from images natively, with smart caching | `npm i react-native-nitro-image-colors` |
+| [**react-native-turbo-tracking-transparency**](https://www.npmjs.com/package/react-native-turbo-tracking-transparency) | 🛡️ iOS App Tracking Transparency (ATT) over JSI with type-safe status enums | `npm i react-native-turbo-tracking-transparency` |
 
 </div>
 

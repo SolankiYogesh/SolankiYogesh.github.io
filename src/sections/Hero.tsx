@@ -22,7 +22,7 @@ const MARQUEE_ITEMS = ['React Native', 'React', 'TypeScript', 'Kotlin', 'Flutter
 const STATS = [
   {value: Number(getExperience()), suffix: '+', label: 'Years Experience', decimals: 1},
   {value: 20, suffix: '+', label: 'Apps Shipped', decimals: 0},
-  {value: 6, suffix: '', label: 'NPM Packages', decimals: 0}
+  {value: 10, suffix: '', label: 'NPM Packages', decimals: 0}
 ]
 
 type Props = {
