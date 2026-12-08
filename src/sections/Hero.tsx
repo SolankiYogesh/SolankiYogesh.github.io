@@ -194,7 +194,9 @@ const Hero = ({ready, onNavigate}: Props) => {
             </Magnetic>
             <Magnetic>
               <a
-                href="https://github.com/SolankiYogesh/SolankiYogesh/raw/main/resume.pdf"
+                href={`${import.meta.env.BASE_URL}Yogesh_Solanki_Resume.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 rounded-full border border-line px-7 py-3.5 text-sm font-semibold text-ink transition-colors duration-300 hover:border-accent hover:text-accent"
               >
                 Resume
