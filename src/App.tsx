@@ -1,102 +1,122 @@
-import Lenis from 'lenis'
 import {useCallback, useEffect, useRef, useState} from 'react'
 
-import Cursor from './components/Cursor'
+import About from './components/About'
+import AppPage from './components/AppPage'
+import Contact from './components/Contact'
 import Nav from './components/Nav'
-import Preloader from './components/Preloader'
-import {prefersReducedMotion} from './helpers/motion'
-import gsap, {ScrollTrigger} from './lib/gsap'
-import About from './sections/About'
-import Contact from './sections/Contact'
-import Footer from './sections/Footer'
-import Hero from './sections/Hero'
-import Packages from './sections/Packages'
-import Projects from './sections/Projects'
-import Skills from './sections/Skills'
+import Packages from './components/Packages'
+import Stack from './components/Stack'
+import Wall from './components/Wall'
+import Work from './components/Work'
+import apps, {type App as AppData} from './data/apps'
+import {SECTIONS} from './data/profile'
+import {lockScroll, scrollToSection, startScroll} from './lib/scroll'
+import {morph} from './lib/transition'
+
+const PREFIX = '#app/'
+const appFromHash = () => apps.find((a) => window.location.hash === PREFIX + a.id) ?? null
 
 const App = () => {
-  const [ready, setReady] = useState(false)
-  const [activeSection, setActiveSection] = useState('home')
-  const lenisRef = useRef<Lenis | null>(null)
-  const progressRef = useRef<HTMLDivElement>(null)
+  const [open, setOpen] = useState<AppData | null>(appFromHash)
+  const source = useRef<HTMLElement | null>(null)
+  const openRef = useRef(open)
+  openRef.current = open
 
-  // Lenis smooth scroll, driven by the GSAP ticker so ScrollTrigger stays in sync
+  useEffect(startScroll, [])
   useEffect(() => {
-    if (prefersReducedMotion()) {
-      return
-    }
-    const lenis = new Lenis({autoRaf: false, lerp: 0.11})
-    lenisRef.current = lenis
-    lenis.on('scroll', ScrollTrigger.update)
-
-    const tick = (time: number) => lenis.raf(time * 1000)
-    gsap.ticker.add(tick)
-    gsap.ticker.lagSmoothing(0)
-
-    return () => {
-      gsap.ticker.remove(tick)
-      lenis.destroy()
-      lenisRef.current = null
+    lockScroll(open !== null)
+  }, [open])
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (SECTIONS.some((s) => s.id === id)) {
+      scrollToSection(id)
     }
   }, [])
 
-  // Scroll progress bar + active section tracking
-  useEffect(() => {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
-      }
-      let current = 'home'
-      document.querySelectorAll('main section[id]').forEach((section) => {
-        if (window.scrollY >= (section as HTMLElement).offsetTop - window.innerHeight * 0.4) {
-          current = section.id
+  const openApp = (app: AppData, from: HTMLElement) => {
+    source.current = from
+    from.style.viewTransitionName = 'app-screen'
+    window.history.pushState({app: true}, '', PREFIX + app.id)
+    morph(() => {
+      from.style.viewTransitionName = ''
+      setOpen(app)
+    })
+  }
+
+  const hide = useCallback(() => {
+    const from = source.current
+    morph(
+      () => {
+        setOpen(null)
+        if (from) {
+          from.style.viewTransitionName = 'app-screen'
         }
-      })
-      setActiveSection(current)
-    }
-    window.addEventListener('scroll', onScroll, {passive: true})
-    onScroll()
-    return () => window.removeEventListener('scroll', onScroll)
+      },
+      () => {
+        if (from) {
+          from.style.viewTransitionName = ''
+        }
+      }
+    )
   }, [])
 
-  const navigate = useCallback((id: string) => {
-    const el = document.getElementById(id)
-    if (!el) {
-      return
-    }
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, {offset: id === 'home' ? 0 : -60, duration: 1.4})
+  // Closing goes through history, so the browser's back button closes an app too.
+  const close = () => {
+    if (window.history.state?.app) {
+      window.history.back()
     } else {
-      el.scrollIntoView({behavior: 'smooth'})
+      window.history.replaceState(null, '', window.location.pathname)
+      hide()
     }
-  }, [])
+  }
+
+  const nextApp = (app: AppData) => {
+    source.current = null
+    window.history.replaceState(window.history.state, '', PREFIX + app.id)
+    morph(() => setOpen(app))
+  }
+
+  useEffect(() => {
+    const onPop = () => {
+      const app = appFromHash()
+      if (!app && openRef.current) {
+        hide()
+      } else if (app) {
+        source.current = null
+        setOpen(app)
+      }
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [hide])
 
   return (
-    <div className="grain bg-bg text-ink">
-      <Cursor />
-      <Preloader onComplete={() => setReady(true)} />
-
-      {/* Scroll progress */}
-      <div
-        ref={progressRef}
-        className="fixed top-0 inset-x-0 z-[80] h-0.5 origin-left bg-accent"
-        style={{transform: 'scaleX(0)'}}
-      />
-
-      <Nav activeSection={activeSection} onNavigate={navigate} ready={ready} />
-
+    <>
+      <a className="skip" href="#apps">
+        Skip to the apps
+      </a>
+      <Nav />
       <main>
-        <Hero ready={ready} onNavigate={navigate} />
-        <About />
-        <Projects />
-        <Packages />
-        <Skills />
-        <Contact />
+        <Wall onOpen={openApp} />
+        <section id="apps">
+          <Work onOpen={openApp} />
+        </section>
+        <section id="packages">
+          <Packages />
+        </section>
+        <section id="about">
+          <About />
+        </section>
+        <section id="stack">
+          <Stack />
+        </section>
       </main>
-
-      <Footer onNavigate={navigate} />
-    </div>
+      <div id="contact" />
+      <section className="curtain" aria-label="Contact">
+        <Contact />
+      </section>
+      {open && <AppPage app={open} onClose={close} onNext={nextApp} />}
+    </>
   )
 }
 
